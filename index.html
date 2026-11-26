@@ -15,37 +15,11 @@
 <div id="modal-back" class="modal">
     <div class="modal-contentyt">
 
-        <button id="fechar-back" class="close-modal" style="
-    background: #1f1f1f;     display: none;
-">
-            &times;
-        </button>
+<iframe id="background-video"></iframe>
 
-        <div id="controls">
-    <button id="btn-noite">🌙</button>
-    <button id="btn-fundo">🎨</button>
-</div>
-
-<div id="loading-screen" style="display:none;">
-    <h2>Deixe as luzes amarelas</h2>
-</div>
-
-<!-- Fundo Youtube -->
-<div id="youtube-container">
-    <iframe
-        id="background-video"
-        src=""
-        frameborder="0"
-        allow="autoplay"
-        allowfullscreen>
-    </iframe>
-</div>
-
-<!-- Vídeo local -->
-<video id="video-local" autoplay loop muted style="display:none;">
-    <source src="https://www.pexels.com/download/video/35730936/" type="video/mp4">
+<video id="video-local" muted loop playsinline>
+    <source id="background-source" src="" type="video/mp4">
 </video>
-
 
 <div id="content-containerback">
     <div id="clock0"></div>
@@ -62,323 +36,8 @@
     </div>
 </div>
 
-<!-- Modal do Manual -->
-<div id="modal-manual" class="modal">
-    <div class="modal-content" style="    margin: 0;
-    padding: 0;
-    width: 80%;
-    margin-left: 10%;">
-        
-        <section class="hero">
-            <h1>J2 SYSTEM</h1>
-            <h2>Manual do Usuário • Nova</h2>
-            <div class="badge">2V Edition</div>
-        </section>
-
-        <div class="container">
-
-            <div class="card">
-                <h3>Bem-vindo</h3>
-                <p>
-                    A <strong>Nova</strong> é a assistente inteligente da JS Company.
-                    Ela reúne produtividade, organização e integração com todo o ecossistema J2
-                    em uma experiência moderna.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Recursos Principais</h3>
-
-                <div class="grid">
-                    <div class="feature">
-                        <h4>🔔 Notificações</h4>
-                        <p>Lembretes inteligentes para tarefas, eventos e compromissos.</p>
-                    </div>
-
-                    <div class="feature">
-                        <h4>🧠 Dicas</h4>
-                        <p>Sugestões para estudos, produtividade e bem-estar.</p>
-                    </div>
-
-                    <div class="feature">
-                        <h4>🎯 Modo Foco</h4>
-                        <p>Interface limpa para manter sua concentração.</p>
-                    </div>
-
-                    <div class="feature">
-                        <h4>📈 Hábitos</h4>
-                        <p>Acompanhe metas e evolução diária.</p>
-                    </div>
-
-                    <div class="feature">
-                        <h4>🏋 JokGym</h4>
-                        <p>Treinos, exercícios e evolução física.</p>
-                    </div>
-
-                    <div class="feature">
-                        <h4>🎵 Music Place</h4>
-                        <p>Aprenda e pratique música.</p>
-                    </div>
-
-                    <div class="feature">
-                        <h4>💼 Works</h4>
-                        <p>Acesso rápido aos seus projetos.</p>
-                    </div>
-
-                    <div class="feature">
-                        <h4>⌚ Klayton Watch</h4>
-                        <p>Integração com o smartwatch da J2.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <h3>Ecossistema J2</h3>
-                <ul>
-                    <li>💻 Nova — Desktop</li>
-                    <li>📱 Rafael — Mobile</li>
-                    <li>🧠 J2+ — Plataforma Web</li>
-                    <li>⌚ Klayton Watch — Smartwatch</li>
-                </ul>
-            </div>
-
-            <div class="card">
-                <h3>Segurança</h3>
-                <p>
-                    O J2 System foi projetado priorizando privacidade,
-                    estabilidade e proteção dos dados do usuário.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Suporte</h3>
-                <p>
-                    Encontrou um problema? Utilize a
-                    <strong>Janela de Erros</strong> para enviar um relatório
-                    à equipe da JS Company.
-                </p>
-            </div>
-
-        </div>
-
-        <footer>
-            J2 System • JS Company • Manual Premium v1.0
-        </footer>
-
-    </div>
-</div>
-
-<!-- Tela de perfil -->
-<div class="perfil-container" id="perfil-container" style="display: none;">
-    <div class="perfil-content">
-
-        <div class="perfil-topo">
-            <select id="perfil-selector">
-                <option value="Joaquim">Joaquim</option>
-            </select>
-
-            <button id="fechar-btn" class="fechar-btn">✖</button>
-        </div>
-
-        <div class="perfil-botoes" style="margin-top: -46px;">
-            <button id="toggleEffectButton"><i class="fas fa-leaf"></i></button>
-            <button id="toggleEffectButton2"><i class="fas fa-star"></i></button>
-            <button id="manual-btn" onclick="openModal('modal-manual')"><i class="fas fa-book"></i></button>
-            <button id="rafa-btn" class="hidden"><img src="Script/img/rafa.png" alt="Ícone de perfil"></button>
-        </div>
-
-        <a href="Modo/heloah.html">
-    <img 
-        id="foto-perfil"
-        class="foto-perfil"
-        src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
-        alt="Foto do perfil"
-    >
-</a>
-
-        <div class="perfil-botoes" style="display: flex; align-items: center; justify-content: center; margin-top: -20px; margin-bottom: 10px;">
-            <h2 id="nome-perfil">Joaquim</h2>
-
-            <select id="sexo-perfil">
-              <option value="masculino" style="color: rgb(33, 150, 243); --darkreader-inline-color: var(--darkreader-text-2196f3, #33a2f4);" data-darkreader-inline-color="">♂️</option>
-              <option value="feminino" style="color: rgb(233, 30, 99); --darkreader-inline-color: var(--darkreader-text-e91e63, #eb3372);" data-darkreader-inline-color="">♀️</option>
-            </select>
-        </div>
-
-        <p id="bio-perfil">Adicione uma bio</p>
-
-        <!-- ESTATÍSTICAS -->
-<div class="estatisticas-container" style="
-    margin-top: 30px;
-">
-
-    <h3 class="estatisticas-titulo">
-        <i class="fas fa-chart-line"></i> Estatísticas
-    </h3>
-
-    <div class="estatisticas-grid">
-
-        <!-- GYM -->
-        <div class="estatistica-card gym">
-            <div class="estatistica-icone">
-                <i class="fas fa-dumbbell"></i>
-            </div>
-
-            <div class="estatistica-info">
-                <span class="estatistica-nome">Gym</span>
-                <strong id="gym-stat">0</strong>
-                <small>treinos</small>
-            </div>
-        </div>
-
-        <!-- MELODY -->
-        <div class="estatistica-card melody">
-            <div class="estatistica-icone">
-                <i class="fas fa-music"></i>
-            </div>
-
-            <div class="estatistica-info">
-                <span class="estatistica-nome">Melody</span>
-                <strong id="melody-stat">0</strong>
-                <small>músicas</small>
-            </div>
-        </div>
-
-        <!-- ÁGUA -->
-        <div class="estatistica-card agua">
-            <div class="estatistica-icone">
-                <i class="fas fa-tint"></i>
-            </div>
-
-            <div class="estatistica-info">
-                <span class="estatistica-nome">Água</span>
-                <strong id="agua-stat">0</strong>
-                <small>ml</small>
-            </div>
-        </div>
-
-    </div>
-</div>
-
-        <!-- DADOS DO PERFIL -->
-<div class="dados-perfil-grid">
-
-    <!-- IDADE -->
-    <div class="dado-perfil-card idade">
-        <div class="dado-perfil-icone">
-            <i class="fas fa-calendar-alt"></i>
-        </div>
-
-        <div class="dado-perfil-info">
-            <span class="dado-perfil-nome">Idade</span>
-            <strong id="idade-perfil">0</strong>
-            <small>anos</small>
-        </div>
-    </div>
-
-    <!-- ALTURA -->
-    <div class="dado-perfil-card altura">
-        <div class="dado-perfil-icone">
-            <i class="fas fa-ruler-vertical"></i>
-        </div>
-
-        <div class="dado-perfil-info">
-            <span class="dado-perfil-nome">Altura</span>
-            <input
-                type="number"
-                id="altura-perfil"
-                step="0.01"
-                placeholder="1.75"
-            >
-            <small>metros</small>
-        </div>
-    </div>
-
-    <!-- PESO -->
-    <div class="dado-perfil-card peso">
-        <div class="dado-perfil-icone">
-            <i class="fas fa-weight"></i>
-        </div>
-
-        <div class="dado-perfil-info">
-            <span class="dado-perfil-nome">Peso</span>
-            <input
-                type="number"
-                id="peso-perfil"
-                step="0.1"
-                placeholder="70"
-            >
-            <small>kg</small>
-        </div>
-    </div>
-
-</div>
-
-        <p id="mensagem-perfil" style="margin-top: 1px;color: rgb(130, 93, 255);font-size: 12px;width: 80%;display: inline-block;" data-darkreader-inline-color=""></p>
-
-        <div class="perfil-acoes">
-    <button id="importar-btn">
-        <i class="fas fa-file-import"></i>
-        <span>Importar</span>
-    </button>
-
-    <button id="exportar-btn">
-        <i class="fas fa-save"></i>
-        <span>Salvar</span>
-    </button>
-</div>
-
-    </div>
-</div>
-
-<!-- Rafa -->
-<div id="modal-rafa" class="modal">
-  <div class="modal-content" style="margin-top: 30px;justify-items: center;">
-    <span id="fechar-rafa" style="color: white; font-size: 30px;">&times;</span>
-    <div style="display: flex;">
-    <!-- Lista de botões para os dias da semana -->
-<ul style="list-style-type: none; padding: 0; display: flex; flex-direction: column; align-items: center; margin-top: 80px;">
-    <li><button id="sunday-btn" class="btn-day"><i class="fas fa-calendar-day"></i> Domingo: 9 hábitos</button></li>
-    <li><button id="monday-btn" class="btn-day"><i class="fas fa-calendar-day"></i> Segunda: 9 hábitos</button></li>
-    <li><button id="tuesday-btn" class="btn-day"><i class="fas fa-calendar-day"></i> Terça: 11 hábitos</button></li>
-    <li><button id="wednesday-btn" class="btn-day"><i class="fas fa-calendar-day"></i> Quarta: 11 hábitos</button></li>
-</ul>
-
-<ul style="list-style-type: none; padding: 0; display: flex; flex-direction: column; align-items: center; margin-top: 80px;">
-    <li><button id="thursday-btn" class="btn-day"><i class="fas fa-calendar-day"></i> Quinta: 10 hábitos</button></li>
-    <li><button id="friday-btn" class="btn-day"><i class="fas fa-calendar-day"></i> Sexta: 10 hábitos</button></li>
-    <li><button id="saturday-btn" class="btn-day"><i class="fas fa-calendar-day"></i> Sábado: 11 hábitos</button></li>
-    <li><button onclick="window.location.href='https://j2plus.netlify.app/modo/conselho.html#relatorio'" class="btn-day"><i class="fas fa-calendar-day"></i> Relatório</button></li>
-</ul>
-    </div>
-  </div>
-</div>
-
-<!-- Calendário que ficará escondido inicialmente -->
-<div id="calendar" style="display: none;">
-    <div style="display: flex; margin-bottom: 20px;">
-        <button id="prevYear" style="margin-left: 220px; margin-right: 15px;"><</button>
-        <div id="year" style="margin-left: 5px; margin-top: 10px;"></div>
-        <button id="nextYear" style="margin-left: 20px;">></button>
-        <div id="date" style="margin-left: 20px; margin-top: 8px;"></div>
-    </div>
-    <div id="calendarGrid"></div>
-</div>
-
-<!-- Modal de notificações -->
-<div id="notificationModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 1000;">
-    <div style="position: absolute; top: 20%; left: 50%; transform: translateX(-50%); background-color: #202020; padding: 20px; border-radius: 8px; width: 301px; margin-left: -1px;">
-      <h3>Notificações</h3>
-      <button onclick="closeModalNotify()" style="position: absolute; margin-top: -45px; margin-left: 270px; background: #202020;">X</button>
-      <ul id="notificationList" style="border: none; border-radius: 5px; color: #6f4fef; list-style-type: none; padding-left: 0;">
-        <!-- As notificações serão listadas aqui -->
-      </ul>
-      <button id="clearNotificationsBtn" style="width: 290px;">Limpar</button>
-    </div>
-  </div>
-  
     <div class="container" id="container">
-        <!-- Barra superior da IA --> <header class="top-footer">
+        <header class="top-footer">
 
 <div class="top-footer-tools">
 
@@ -408,196 +67,395 @@
 
 <!-- Trabalho -->
 <a class="tool-button" href="Modo/work.html"
-        aria-label="Trabalho" title="Trabalho" style="margin-right: 450px;">
+        aria-label="Trabalho" title="Trabalho">
     <i class="fas fa-briefcase"></i>
 </a>
-
-<button class="tool-button" id="calendarButton" aria-label="Calendário" title="Calendário"> <i class="fas fa-calendar-alt"></i> </button>
-
-<button class="tool-button" id="notificationButton" aria-label="Notificações" title="Notificações"> <i class="fas fa-bell"></i> <span id="notificationCount">0</span> </button>
-
-<button class="tool-button" id="openWifi" aria-label="Wi-Fi" title="Wi-Fi"> <i class="fas fa-wifi"></i> </button>
-
-<button class="tool-button" id="openClock" aria-label="Relógio" title="Relógio"> <i class="fas fa-clock"></i> </button>
-
-<span id="clock">00:00:00</span>
-
-<button id="perfil-btn" aria-label="Perfil"> <i class="fas fa-user"></i> </button>
-
 </div>
 
-</header>   
-        <div id="recomendacoes"></div>
+        </header>  
 
-        <div id="saudacao" style="position: absolute; margin-top: 380px; font-size: 20px; font-weight: bold;">
-            <!-- A saudação será inserida aqui com JavaScript -->
-        </div>
-
-        <div class="xp-card">
-
-<div class="xp-header"> <div class="xp-icon"> <i class="fas fa-bolt"></i> </div>
-
-<div class="xp-heading"> <span class="xp-caption">J2 SYSTEM • PROGRESSO</span> <h3>Nível <span id="nivel">1</span></h3> <p>Continue evoluindo!</p> </div>
-
-<div class="xp-badge"> <strong id="xp-percentual">0%</strong> <span>XP</span> </div> </div>
-
-<div class="xp-divider"></div>
-
-<div class="xp-info"> <span>Experiência atual</span> <span> <span id="xp-atual">0</span> / <span id="xp-necessario">100</span> XP </span> </div>
-
-<div class="progress-container" role="progressbar" aria-label="Progresso de experiência" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xp-progress-container">
-
-<div id="progress-bar" class="progress-bar">0%</div> </div>
-
-<div class="xp-footer"> <i class="fas fa-trophy"></i> <span>Continue avançando para alcançar o próximo nível!</span> </div>
-
-</div>
-
-  <div class="objetivos-panel">
-
-    <div class="objetivos-header">
-
-        <div>
-            <span class="objetivos-label">🎯 OBJETIVOS</span>
-            <h3>Missões de hoje</h3>
-        </div>
-
-        <span class="objetivos-contador">
-            <span id="objetivos-concluidos">0</span>/4
-        </span>
-
-    </div>
-
-    <div class="objetivos-lista" id="objetivos-lista"></div>
-
-</div>
-
-
-    <div class="map-card">
-
-    <div class="map-header">
-        <div class="map-controls">
-            <button class="map-btn" onclick="zoomIn()">＋</button>
-            <button class="map-btn" onclick="zoomOut()">−</button>
-            <button class="map-btn" onclick="localizar()">⌖</button>
-        </div>
-    </div>
-
-    <div class="map" id="map"></div>
-
-</div>
+        <div id="recomendacoes" style="width: 230px; text-align: center;"></div>
 
         <div class="avatar-container">
+            
             <div class="left-side">
-                <div class="weather" style="margin-top: 20px;">
-                    <a href="https://www.msn.com/pt-br/clima/forecast/in-Jacupiranga,S%C3%A3o-Paulo?ocid=msedgntphdr&cvid=bb73bd20fe56462399e7e714692deb87&loc=eyJsIjoiSmFjdXBpcmFuZ2EiLCJyIjoiU8OjbyBQYXVsbyIsImMiOiJCcmFzaWwiLCJpIjoiQlIiLCJ0IjoxMDIsImciOiJwdC1iciIsIngiOiItNDguMDA2MDk5NzAwOTI3NzM0IiwieSI6Ii0yNC43MDM4MDAyMDE0MTYwMTYifQ%3D%3D&weadegreetype=C" target="_blank">
-                        <button class="texto">Previsão do Tempo</button>
-                      </a> 
-                      <div style="display: flex;">
-                        <p id="temperature" style="margin-right: 15px;">-- °C</p>
-                        <p id="weatherForecast">Carregando...</p>
-                        <span id="weatherIcon" style="margin-top: -5px;"></span>    
-                      </div>                     
-                                        
-                </div>
-                <!-- Seção de Mercado Financeiro -->
-                <div class="stocks" id="stocks">
-        <button class="texto" onclick="toggleDropdown()" style="margin-bottom: -6px; margin-top: 5px;">Mercado Financeiro</button>
-        <div class="dropdown-content" id="dropdownNoticias">
-            <a href="https://www.msn.com/pt-br/channel/topic/Not%C3%ADcias/tp-Y_fdac555d-4ec2-428a-88e4-cb891ca7d5e9?ocid=msedgntp&cvid=3f0353edefc5487287d80c53e966368a&ei=29" target="_blank">MSN Notícias</a>
-            <a href="https://br.investing.com/" target="_blank">Investing</a>
-            <a href="https://www.youtube.com/@Laatusoficial" target="_blank">Laatus</a>
-            <a href="https://www.toroinvestimentos.com.br/" target="_blank">Toro</a>
+                <div style="display: flex; height: 220px;">
+                <!-- MERCADO FINANCEIRO -->
+    <section class="stocks painel-card" id="stocks" style="width: 200px;">
+
+        <div class="painel-heading">
+            <div class="painel-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+
+            <div>
+                <span class="painel-subtitle">ACOMPANHAMENTO</span>
+                <h3>Mercado financeiro</h3>
+            </div>
+
+            <a
+                class="painel-link"
+                href="https://br.investing.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Abrir mercado financeiro"
+            >
+                <i class="fas fa-arrow-up-right-from-square"></i>
+            </a>
         </div>
-        <ul id="stocksList">
-          <li id="usd" style="font-size: 16px; font-weight: bold">Carregando...</li>
-          <li id="wdo" style="font-size: 16px; font-weight: bold">Carregando...</li>
-          <li id="win" style="font-size: 16px; font-weight: bold">Carregando...</li>
+
+        <ul id="stocksList" style="font-size: x-small;">
+            <li id="usd">Carregando...</li>
+            <li id="wdo">Carregando...</li>
+            <li id="win">Carregando...</li>
         </ul>
+
+    </section>
+    <!-- CLIMA -->
+    <section class="weather painel-card" style="width: 200px;">
+
+        <div class="painel-heading">
+            <div class="painel-icon">
+                <i class="fas fa-cloud-sun"></i>
+            </div>
+
+            <div>
+                <span class="painel-subtitle">INFORMAÇÕES LOCAIS</span>
+                <h3>Clima</h3>
+            </div>
+
+            <a
+                class="painel-link"
+                href="https://www.msn.com/pt-br/clima/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ver previsão do tempo"
+            >
+                <i class="fas fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="weather-content">
+
+            <div class="weather-main">
+                <p id="temperature">-- °C</p>
+                <span id="weatherIcon"></span>
+            </div>
+
+            <p id="weatherForecast">Carregando...</p>
+
+        </div>
+
+    </section>
+    </div>
+
+    <section id="calendar" class="calendar-premium" style="height: 630px;">
+
+        <!-- CABEÇALHO -->
+        <div class="calendar-top">
+
+            <div class="calendar-heading">
+                <div class="calendar-heading-icon">
+                    <i class="fas fa-calendar-days"></i>
                 </div>
+
+                <div>
+                    <span class="calendar-subtitle">J2+ ORGANIZAÇÃO</span>
+                    <h2>Meu calendário</h2>
                 </div>
+            </div>
+
+            <span class="calendar-status">
+                <span></span>
+                Agenda
+            </span>
+
+        </div>
+
+        <!-- NAVEGAÇÃO -->
+        <div class="calendar-header">
+
+            <button
+                type="button"
+                onclick="changeMonth(-1)"
+                aria-label="Mês anterior"
+            >
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <h2 id="calendarTitle"></h2>
+
+            <button
+                type="button"
+                onclick="changeMonth(1)"
+                aria-label="Próximo mês"
+            >
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+        </div>
+
+        <!-- DIAS DA SEMANA -->
+        <div class="calendar-weekdays">
+            <div>Dom</div>
+            <div>Seg</div>
+            <div>Ter</div>
+            <div>Qua</div>
+            <div>Qui</div>
+            <div>Sex</div>
+            <div>Sáb</div>
+        </div>
+
+        <!-- DIAS -->
+        <div id="calendarDays" class="calendar-days"></div>
+
+        <!-- LEGENDA -->
+        <div class="calendar-legend">
+            <span>
+                <i class="legend-today"></i>
+                Hoje
+            </span>
+
+            <span>
+                <i class="legend-selected"></i>
+                Selecionado
+            </span>
+        </div>
+
+        <!-- EVENTOS -->
+        <div id="calendarEvents" class="calendar-events">
+
+            <div class="events-heading">
+                <div class="events-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+
+                <div>
+                    <span class="calendar-subtitle">SUA ORGANIZAÇÃO</span>
+                    <h3>Eventos do dia</h3>
+                </div>
+            </div>
+
+            <p>Selecione uma data para visualizar os eventos.</p>
+
+        </div>
+
+    </section>
+
+            </div>
+
             <a class="avatar-link">
                 <div id="container" class="avatar">
-                    <div id="Hat" class="birthday-hat" style="display:none;"></div>
-                    <div id="Gorro" class="gorro" style="display: none;">
-                        <div class="faixa"></div>
-                        <div class="pompom"></div>
-                    </div>
                     <div id="mensagem-xp"></div>
                     <div id="container2" class="face">
-                        <!-- Área onde as notas serão exibidas -->
-                        <div id="music-notes-container" style="display: none;">
-                            <!-- As notas serão inseridas aqui com JavaScript -->
-                        </div>
-                        <!-- Fone de ouvido feito com CSS -->
-                        <div id="headphone" class="headphone" style="display: none;">
-                            <div class="earpiece-left"></div>
-                            <div class="earpiece-right"></div>
-                        </div>
                         <div class="eye left" id="olhoEsquerdo"></div>
                         <div class="eye left2" id="olhoEsquerdo2" style="display: none;"></div>
                         <div class="eye right" id="olhoDireito"></div>
                         <div class="eye right2" id="olhoDireito2" style="display: none;"></div>
                     </div>
                 </div>
-            </a>            
+            </a> 
+       
             <div class="right-side">
-                <div class="games">
-                    <h3>Jogos Ao Vivo</h3>
-                    <div style="display: flex; align-items: center;">
-                        <button class="control-btn" id="prev" style="margin-right: -5px;">&#10094;</button> <!-- Ícone de seta esquerda -->
-    <div class="card-container" id="card" style="width: 200px;">
-        <div class="titulo">Carregando jogos...</div>
-    </div>
-    <button class="control-btn" id="next" style="margin-left: -5px;">&#10095;</button> <!-- Ícone de seta direita -->
-</div>
-                </div>                
-                <div class="news">
-                    <button class="texto" onclick="abrirSites()" style=" margin-top: 10px;">Últimas Notícias</button> 
-                    <div style="display: flex; align-items: center;">
-                        <button class="control-btn" id="prev0" style="margin-right: -5px;">&#10094;</button>
-    <div class="card-container" id="card0" style="width: 200px;">
-        <div class="titulo">Carregando notícias...</div>
-    </div>
-    <button class="control-btn" id="next0" style="margin-left: -5px;">&#10095;</button>
-</div>
-                </div>
-            </div>
-        </div>
-        <br><br>
-        <div id="Message" style="display: none;color: rgb(100, 45, 252);padding: 10px;border: 1px solid rgb(100, 45, 252);border-radius: 5px; margin-top: -55px; margin-bottom: -18px; background: #181818;">
-             <p id="Text"></p>
-            </div>
-                <div class="chat">
-                    <button id="maximizeButton" class="maximize-button" type="button">
-        ⛶
-    </button>
-            <main id="chatArea" class="chat-area"></main>
-            <div id="status" class="status"></div>
-            <footer class="chat-footer">
-                <input type="text" id="inputText" class="chat-input" placeholder="Digite aqui..." onkeypress="handleKeyPress(event)">
-                <button id="sendButton" class="send-button" type="button" onclick="sendMessage()">Enviar</button>
-            </footer>
-        </div>        
+    <!-- PERFIL J2+ -->
+    <section class="perfil-content" style="height: 585px;">
+
+        
+<div class="perfil-identificacao">
+
+    <a href="Modo/heloah.html" class="perfil-foto-link">
+        <img
+            id="foto-perfil"
+            class="foto-perfil"
+            src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+            alt="Foto do perfil"
+        >
+
+    </a>
+
+    <div class="perfil-botoes">
+        <h2 id="nome-perfil">Joaquim</h2>
+
+        <select id="sexo-perfil" aria-label="Sexo do perfil">
+            <option value="masculino">♂️</option>
+            <option value="feminino">♀️</option>
+        </select>
     </div>
 
-      <!-- Modal de Futebol -->
-    <div id="gamesModal" class="modal">
-    <div class="modal-content">
-        <span class="close-btn">&times;</span>
-        <h2>Placar de Jogos de Futebol</h2>
-        <div id="gamesList" class="games">
-            <!-- Jogos serão carregados aqui -->
+</div>
+
+
+        <div class="xp-card">
+
+<div class="xp-info"> <h3>Nível <span id="nivel">1</span></h3> <span>Experiência atual</span> <span> <span id="xp-atual">0</span> / <span id="xp-necessario">100</span> XP </span> </div>
+
+<div class="progress-container" role="progressbar" aria-label="Progresso de experiência" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xp-progress-container">
+
+<div id="progress-bar" class="progress-bar">0%</div> </div>
+
+        </div>
+
+        <!-- ESTATÍSTICAS -->
+        <div class="estatisticas-container">
+
+            <div class="perfil-section-title">
+                <h3 style="align-items: center; display: contents;">
+                    <i class="fas fa-chart-line"></i>
+                    Estatísticas
+                </h3>
+                <span>VISÃO GERAL</span>
+            </div>
+
+            <div class="estatisticas-grid">
+
+                <div class="estatistica-card gym">
+                    <div class="estatistica-icone">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div class="estatistica-info">
+                        <span class="estatistica-nome">Gym</span>
+                        <strong id="gym-stat">0</strong>
+                        <small>treinos</small>
+                    </div>
+                </div>
+
+                <div class="estatistica-card melody">
+                    <div class="estatistica-icone">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="estatistica-info">
+                        <span class="estatistica-nome">Melody</span>
+                        <strong id="melody-stat">0</strong>
+                        <small>músicas</small>
+                    </div>
+                </div>
+
+                <div class="estatistica-card agua">
+                    <div class="estatistica-icone">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="estatistica-info">
+                        <span class="estatistica-nome">Água</span>
+                        <strong id="agua-stat">0</strong>
+                        <small>ml</small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="dados-perfil-grid">
+
+            <div class="dado-perfil-card idade">
+                <div class="dado-perfil-icone">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="dado-perfil-info">
+                    <span class="dado-perfil-nome">Idade</span>
+                    <strong id="idade-perfil">0</strong>
+                    <small>anos</small>
+                </div>
+            </div>
+
+            <div class="dado-perfil-card altura">
+                <div class="dado-perfil-icone">
+                    <i class="fas fa-ruler-vertical"></i>
+                </div>
+                <div class="dado-perfil-info">
+                    <span class="dado-perfil-nome">Altura</span>
+                    <input
+                        type="number"
+                        id="altura-perfil"
+                        step="0.01"
+                        placeholder="1.75"
+                    >
+                    <small>metros</small>
+                </div>
+            </div>
+
+            <div class="dado-perfil-card peso">
+                <div class="dado-perfil-icone">
+                    <i class="fas fa-weight"></i>
+                </div>
+                <div class="dado-perfil-info">
+                    <span class="dado-perfil-nome">Peso</span>
+                    <input
+                        type="number"
+                        id="peso-perfil"
+                        step="0.1"
+                        placeholder="70"
+                    >
+                    <small>kg</small>
+                </div>
+            </div>
+
+        </div>
+
+        <p id="mensagem-perfil"></p>
+
+        <!-- AÇÕES -->
+        <div class="perfil-acoes">
+
+            <button id="importar-btn">
+                <i class="fas fa-file-import"></i>
+                <span>Importar</span>
+            </button>
+
+            <button id="exportar-btn">
+                <i class="fas fa-save"></i>
+                <span>Salvar</span>
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- NOTÍCIAS -->
+    <section class="news painel-card" style="height: 170px;">
+
+        <div class="painel-heading">
+            <div class="painel-icon">
+                <i class="fas fa-newspaper"></i>
+            </div>
+
+            <div>
+                <span class="painel-subtitle">FIQUE INFORMADO</span>
+                <h3>Últimas notícias</h3>
+            </div>
+
+            <a
+                class="painel-link"
+                href="https://www.msn.com/pt-br/channel/topic/Not%C3%ADcias/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Abrir notícias"
+            >
+                <i class="fas fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="news-controls">
+
+            <button class="control-btn" id="prev0" aria-label="Notícia anterior">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="card-container" id="card0">
+                <div class="titulo">Carregando notícias...</div>
+            </div>
+
+            <button class="control-btn" id="next0" aria-label="Próxima notícia">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+        </div>
+
+    </section>
+            </div>
+
         </div>
     </div>
-</div>
-    <script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script>
-  emailjs.init("RikdzuDK9iDvqmHES");
-</script>
+
     <!-- Inclui o script externo -->
     <script src="/Script/js/perfil-data.js"></script>
     <script src="/Script/js/main.js"></script> <!-- JavaScript externo --> 

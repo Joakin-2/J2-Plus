@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hábitos</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat&display=swap');
 
@@ -60,7 +59,6 @@ body {
     width: min(100%, 1150px);
     margin: 0 auto 28px;
     display: grid;
-    grid-template-columns: 64px 1fr 150px;
     align-items: center;
     gap: 20px;
 }
@@ -460,7 +458,6 @@ body {
     }
 
     .header-container {
-        grid-template-columns: 46px 1fr;
         gap: 12px;
         margin-bottom: 20px;
     }
@@ -557,13 +554,6 @@ body {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
     }
-}
-
-.header-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 80%;
 }
 
 /* PAINEL QUE UNE AS DUAS PARTES */
@@ -755,17 +745,6 @@ button {
 
 button:hover {
     background-color: #0c0c0c;
-}
-
-.modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    z-index: 1;
 }
 
 .modal-conteudo {
@@ -1716,17 +1695,6 @@ button:hover {
     background-color: #0c0c0c;
 }
 
-.modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    z-index: 1;
-}
-
 .modal-conteudo {
     background-color: #333;
     color: #fff;
@@ -2146,33 +2114,9 @@ fieldset button:hover {
     display: block;
     margin: 10px auto;
 }
-        /* Estilos para o modal */
-.modal {
-    display: none; /* Inicialmente escondido */
-    position: fixed;
-    z-index: 1; /* Fica sobre o conteúdo */
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    /*overflow: auto; /* Permite rolar a tela, se necessário */
-    background-color: rgb(0, 0, 0); /* Fundo semi-transparente */
-    background-color: rgba(0, 0, 0, 0.4); /* Cor de fundo com opacidade */
-}
-
-/* Conteúdo do modal */
-.modal-content {
-    background-color: #1c1c1c;
-    padding: 20px;
-    border: 1px solid #888;
-    width: 100%;
-    height: 100%;
-    color: white;
-}
 
 /* ===== TEMA GERAL ===== */
 #modalComer.pagina-refeicoes {
-    position: fixed;
     inset: 0;
     z-index: 900;
     width: 100%;
@@ -2180,9 +2124,6 @@ fieldset button:hover {
     padding: 0;
     overflow: auto;
     box-sizing: border-box;
-    background:
-        radial-gradient(ellipse at top left, #17264a 0%, transparent 40%),
-        #090d17;
     color: #edf3ff;
     font-family: "Segoe UI", Arial, sans-serif;
 }
@@ -2349,7 +2290,8 @@ fieldset button:hover {
 }
 
 #modalComer #contagemDeLiquidos > h2 {
-    margin-top: 0;
+    margin-bottom: 2px;
+    margin-top: -2px;
 }
 
 #modalComer #contagemDeLiquidos img {
@@ -2361,7 +2303,7 @@ fieldset button:hover {
 }
 
 #modalComer #contadorDeLitros {
-    margin: 18px 0;
+    margin: 0;
     color: #75d9ff;
     font-size: 30px;
     font-weight: 800;
@@ -2391,7 +2333,8 @@ fieldset button:hover {
     display: flex;
     gap: 10px;
     justify-content: center;
-    margin: 20px 0;
+    margin-bottom: 10px;
+    margin-top: -5px;
 }
 
 /* ===== SEGUNDA LINHA: CALORIAS E CALCULADORA ===== */
@@ -2729,21 +2672,10 @@ header input {
 <body>
     
 <header class="header-container">
-    <button
-        id="abrirModalComer"
-        class="btn-comer"
-        aria-label="Abrir alimentação"
-        title="Registrar alimentação"
-    >
-        🍽️
-    </button>
-
     <div class="habitos-header">
     <div>
         <span class="subtitulo">SUA ROTINA, SEU PROGRESSO</span>
-    <h1 id="tituloHabitos" onclick="abrirSites()">
-        Monitor de Hábitos
-    </h1>
+        <h1 id="tituloHabitos" onclick="abrirSites()">Monitor de Hábitos</h1>
     </div>
 
     <button id="btnCopiarHabitos" title="Copiar hábitos">
@@ -2755,11 +2687,6 @@ header input {
         </svg>
     </button>
 </div>
-    </div>
-
-    <div class="relogio-container">
-        <span class="relogio-label">HORÁRIO ATUAL</span>
-        <p id="relogio"></p>
     </div>
 </header>
 
@@ -2820,8 +2747,6 @@ header input {
     </button>
 </div>
 
-
-    <!-- Modal Comer -->
 <div id="modalComer" class="modal pagina-refeicoes">
 
     <div class="modal-content conteudo-refeicoes">
@@ -2887,9 +2812,6 @@ header input {
 
             <section id="contagemDeLiquidos" class="painel">
                 <h2>💧 Contagem de Água</h2>
-    <p class="subtitulo">Mantenha-se hidratado!</p>
-
-    <div class="icone-agua">💧</div>
 
     <p id="contadorDeLitros">
         <span id="litrosAtuais">0</span>
@@ -2905,40 +2827,6 @@ header input {
         <button id="adicionarLitroBtn">💧 + 1 Litro</button>
         <button id="resetarAguaBtn">↻ Resetar</button>
     </div>
-
-    <div class="listas-container">
-
-  <h2>🛒 Minhas Listas</h2>
-
-  <!-- LISTA DE COMPRAS -->
-  <div class="lista-card">
-    <h3>🛍️ Lista de Compras</h3>
-
-    <button onclick="copiarLista()" class="btn-copiar">
-      📋 Copiar Lista de Compras
-    </button>
-  </div>
-
-  <!-- LISTA DE SUPLEMENTOS -->
-  <div class="lista-card">
-    <h3>💪 Lista de Suplementos</h3>
-
-    <button onclick="abrirSitesProteinas()" class="btn-site">
-      🛒 Ver Suplementos na Growth
-    </button>
-  </div>
-
-</div>
-            </section>
-
-        </div>
-
-        <!-- SEGUNDA LINHA -->
-        <div class="painel-unificado">
-
-            <section class="painel-anotacoes">
-                <!-- MODAL PRINCIPAL -->
-<div id="calculatorModal" class="notes-modal">
 
     <!-- ALIMENTAÇÃO -->
     <section class="notes-card">
@@ -3020,117 +2908,13 @@ header input {
             </div>
         </div>
     </section>
-
-</div>
-            </section>
-
-            <section class="painel-calculadora">
-                <div id="calcModal" class="modal calc-modal-modern">
-
-    <div class="modal-content calc-content-modern"
-         onmousedown="dragMouseDown(event)">
-
-        <div class="calc-header">
-            <div>
-                <span class="calc-eyebrow">FERRAMENTA</span>
-                <h3>Calculadora</h3>
-            </div>
-        </div>
-
-        <input type="text"
-               id="display"
-               class="calc-display"
-               disabled
-               placeholder="0"
-               aria-label="Visor da calculadora">
-
-        <div class="buttoncal calc-grid">
-
-            <button type="button"
-                    onclick="clearDisplay()"
-                    class="calc-clear">C</button>
-            <button type="button"
-                    onclick="appendToDisplay('/')">÷</button>
-            <button type="button"
-                    onclick="appendToDisplay('*')">×</button>
-            <button type="button"
-                    onclick="appendToDisplay('-')">−</button>
-
-            <button type="button" onclick="appendToDisplay('7')">7</button>
-            <button type="button" onclick="appendToDisplay('8')">8</button>
-            <button type="button" onclick="appendToDisplay('9')">9</button>
-            <button type="button"
-                    onclick="appendToDisplay('+')"
-                    class="calc-operator">+</button>
-
-            <button type="button" onclick="appendToDisplay('4')">4</button>
-            <button type="button" onclick="appendToDisplay('5')">5</button>
-            <button type="button" onclick="appendToDisplay('6')">6</button>
-            <button type="button"
-                    onclick="appendToDisplay('.')">.</button>
-
-            <button type="button" onclick="appendToDisplay('1')">1</button>
-            <button type="button" onclick="appendToDisplay('2')">2</button>
-            <button type="button" onclick="appendToDisplay('3')">3</button>
-            <button type="button"
-                    onclick="calculate()"
-                    class="calc-equals">=</button>
-
-            <button type="button"
-                    onclick="appendToDisplay('0')"
-                    class="calc-zero">0</button>
-            <button type="button"
-                    onclick="appendToDisplay('00')">00</button>
-        </div>
-    </div>
-
-    
-    <div class="informacao">
-  ⓘ Os valores calóricos variam conforme o alimento e o organismo.
-  Consulte tabelas nutricionais para estimativas mais precisas.
-  A TMB é uma estimativa do gasto energético em repouso.
-</div>
-</div>
             </section>
 
         </div>
     </div>
 </div> 
- 
-    <script src="/Script/js/perfil-data.js"></script>
-    <script>  
-const modalComer = document.getElementById("modalComer");
-const botaoAbrirModalComer = document.getElementById("abrirModalComer");
-
-const tituloOriginal = document.title;
-
-botaoAbrirModalComer.onclick = abrirModalComer;
-
-function abrirModalComer() {
-    document.title = "Refeições";
-    modalComer.style.display = "block";
-    location.hash = "refeicao";
-}
-
-function fecharModalComer() {
-    modalComer.style.display = "none";
-    document.title = tituloOriginal;
-    history.replaceState(null, "", window.location.pathname + window.location.search);
-}
-
-function verificarHash() {
-    if (location.hash === "#refeicao") {
-        document.title = "Refeições";
-        modalComer.style.display = "block";
-    } else {
-        document.title = tituloOriginal;
-        modalComer.style.display = "none";
-    }
-}
-
-window.addEventListener("load", verificarHash);
-window.addEventListener("hashchange", verificarHash);
-
+<script src="/Script/js/perfil-data.js"></script>
+<script>  
 function calcularTMB(perfil) {
     const anoAtual = new Date().getFullYear();
     const idade = anoAtual - perfil.anoNascimento;
@@ -3189,50 +2973,6 @@ document.addEventListener("DOMContentLoaded", mostrarTMB);
     document.getElementById("totalCalorias").textContent = total.toFixed(2); // 2 casas decimais
 }
 
-        function abrirSitesProteinas() {
-    // Abre dois sites em abas diferentes
-    window.open('https://www.gsuplementos.com.br/kit-whey-protein-concentrado-1kg-e-creatina-monohidratada-250g-growth-supplements', '_blank');
-  }
-
-                function copiarLista() {
-            const listaDeCompras = `
-1. Laranja
-2. Maçã
-3. Banana
-4. Limão
-5. Ovo
-6. Frios
-7. Leite
-8. Café
-9. Aveia Farelo
-10. Chá Verde
-11. Pão
-12. Tapioca
-13. Enxágue Bucal
-14. Talco
-15. Gillette
-16. Shampoo
-17. Sabonete
-18. Sabonete Líquido
-19. Caixa de Papelão
-20. Ração
-21. Cotonetes
-22. Lixa de Pé
-23. Pasta de Dente
-24. Escovas
-    `;
-    
-    // Criando um campo de texto temporário para copiar
-    const textarea = document.createElement('textarea');
-    textarea.value = listaDeCompras;
-    document.body.appendChild(textarea);
-    textarea.select();
-    document.execCommand('copy');
-    document.body.removeChild(textarea);
-
-    alert('Lista de compras copiada para a área de transferência!');
-  }
-
         const resetarLitroBtn = document.getElementById('resetarLitroBtn');
         const resetModal = document.getElementById('resetModal');
         const closeResetButton = document.getElementById('closeResetButton');
@@ -3242,21 +2982,6 @@ document.addEventListener("DOMContentLoaded", mostrarTMB);
         const resetarRefeicoesBtn = document.getElementById('resetarRefeicoesBtn');
         const resetarTudoBtn = document.getElementById('resetarTudoBtn');
 
-        function mostrarInfoJejum() {
-    alert("O jejum é uma prática natural que ajuda a equilibrar o corpo e a mente. Ao ficar algumas horas sem comer, você permite que seu corpo queime gordura, melhore a digestão e até renove o paladar. Comece devagar, ouvindo seu corpo e aproveitando os benefícios com leveza.");
-}
-
-        let paginaAtual = 1;
-const totalPaginas = 3;
-
-function mudarPagina(direcao) {
-  document.getElementById(`pagina${paginaAtual}`).style.display = "none";
-  paginaAtual += direcao;
-  if (paginaAtual < 1) paginaAtual = 1;
-  if (paginaAtual > totalPaginas) paginaAtual = totalPaginas;
-  document.getElementById(`pagina${paginaAtual}`).style.display = "block";
-}
-    
         // Resetar apenas a água
         resetarAguaBtn.addEventListener('click', function() {
             contadorLitros.textContent = `0/${limite} Litros`;
@@ -3555,24 +3280,6 @@ document.addEventListener('DOMContentLoaded', function() {
             localStorage.setItem('habitos', JSON.stringify(habitosSalvos));
         }
     }    
-
-    // Atualizar o relógio a cada segundo
-    function atualizarRelogio() {
-        const agora = new Date();
-        const horas = agora.getHours().toString().padStart(2, '0');
-        const minutos = agora.getMinutes().toString().padStart(2, '0');
-        const segundos = agora.getSeconds().toString().padStart(2, '0');
-        const horario = `${horas}:${minutos}:${segundos}`;
-        relogioElement.textContent = horario;
-    }
-
-    // Iniciar o relógio
-    function iniciarRelogio() {
-        atualizarRelogio();
-        setInterval(atualizarRelogio, 1000);
-    }
-
-    iniciarRelogio();
 
     // Carregar hábitos salvos do localStorage ao carregar a página
     const habitosSalvos = JSON.parse(localStorage.getItem('habitos')) || [];
@@ -4185,6 +3892,6 @@ function abrirSites() {
     } 
 }
 
-    </script>
+</script>
 </body>
 </html>

@@ -1,219 +1,92 @@
-const apiKey2 = 'bd2aa057407fb66d24136dab032d5bb8'; // Sua chave de API
-const city = 'Jacupiranga'; // A cidade para a qual você deseja buscar a previsão do tempo
-const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey2}`;
-
-fetch(apiUrl)
-    .then(response => response.json())
-    .then(data => {
-        console.log(data); // Exibe os dados da resposta da API
-    })
-    .catch(error => {
-        console.error("Erro ao buscar os dados:", error);
-    });
-
-
-// Referências aos elementos
-const inputText = document.getElementById('inputText');
-const status = document.getElementById('status');
-
-// Função para mostrar o status
-function showTypingStatus() {
-    status.textContent = 'Digitando...';
-    status.style.display = 'block';
-}
-
-// Função para esconder o status
-function hideTypingStatus() {
-    status.style.display = 'none';
-}
-
-// Adiciona evento de 'input' para detectar quando o usuário começa a digitar
-inputText.addEventListener('input', () => {
-    // Se o campo de texto não estiver vazio, mostra o status
-    if (inputText.value.trim() !== '') {
-        showTypingStatus();
-    } else {
-        hideTypingStatus();
-    }
-});
-
-const modos = [
-    "conselho",
-    "finan",
-    "gym",
-    "work",
-    "music",
-    "melody"
-];
-
-function detectCommand(event) {
-    const inputText = document.getElementById('inputText');
-    const message = inputText.value.trim().toLowerCase();
-
-    // Lista os modos
-    if (message === "/modos") {
-        alert("Modos disponíveis:\n\n" + modos.join("\n"));
-        inputText.value = "";
-        return;
-    }
-
-    // Abre um modo
-    if (message.startsWith("/modo ")) {
-        const nome = message.replace("/modo ", "").trim();
-
-        if (modos.includes(nome)) {
-            window.open(`Modo/${nome}.html`, "_blank");
-        } else {
-            alert("Modo não encontrado.");
-        }
-
-        inputText.value = "";
-        return;
-    }
-}
-
-// Adiciona um evento de 'input' ao campo de texto
-document.getElementById('inputText').addEventListener('input', detectCommand);
-
-
-let jogos = [];
 let indice = 0;
 let intervalo;
-
-const card = document.getElementById("card");
-const prevBtn = document.getElementById("prev");
-const nextBtn = document.getElementById("next");
-
-const traduzirPais = (nome) => {
-
-    const mapa = {
-        "Sweden": "Suécia",
-        "Tunisia": "Tunísia",
-        "Brazil": "Brasil",
-        "Argentina": "Argentina",
-        "France": "França",
-        "Germany": "Alemanha",
-        "Portugal": "Portugal",
-        "Spain": "Espanha",
-        "Mexico": "México",
-        "USA": "Estados Unidos",
-        "England": "Inglaterra"
-    };
-
-    return mapa[nome] || nome;
-};
-
-// mostrar jogo
-function mostrarJogo(i) {
-    const jogo = jogos[i];
-    if (!jogo) return;
-
-    card.innerHTML = `
-        <div class="titulo">${jogo.title}</div>
-
-        ${jogo.horario ? `<div class="horario">🕒 ${jogo.horario}</div>` : ""}
-
-        ${
-            jogo.matchviewUrl && jogo.matchviewUrl !== "#"
-            ? `<a class="botao" href="${jogo.matchviewUrl}" target="_blank">Ver jogo</a>`
-            : `<span class="botao">🏆 Copa do Mundo</span>`
-        }
-    `;
-}
-
-// próximo
-function proximo() {
-    indice = (indice + 1) % jogos.length;
-    mostrarJogo(indice);
-}
-
-// anterior
-function anterior() {
-    indice = (indice - 1 + jogos.length) % jogos.length;
-    mostrarJogo(indice);
-}
-
-// reset intervalo
-function resetIntervalo() {
-    clearInterval(intervalo);
-    intervalo = setInterval(proximo, 5000);
-}
-
-// botões
-nextBtn.addEventListener("click", () => {
-    proximo();
-    resetIntervalo();
-});
-
-prevBtn.addEventListener("click", () => {
-    anterior();
-    resetIntervalo();
-});
-
-// API
-Promise.all([
-    fetch("https://www.scorebat.com/video-api/v3/").then(r => r.json()),
-    fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/scoreboard").then(r => r.json())
-])
-.then(([scorebat, espn]) => {
-
-    const normais = scorebat.response.slice(0, 10);
-
-    const copa = (espn.events || []).map(evento => {
-
-    const comp = evento.competitions?.[0];
-    if (!comp) return null;
-
-    const casaEN = comp.competitors?.[0]?.team?.displayName || "Time A";
-    const foraEN = comp.competitors?.[1]?.team?.displayName || "Time B";
-
-    const casa = traduzirPais(casaEN);
-    const fora = traduzirPais(foraEN);
-
-    const horario = new Date(evento.date).toLocaleString("pt-BR", {
-        day: "2-digit",
-        month: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit"
-    });
-
-    return {
-        title: `🏆 ${casa} x ${fora}`,
-        matchviewUrl: "#",
-        horario
-    };
-}).filter(Boolean);
-
-    // junta intercalado
-    jogos = [];
-
-    const max = Math.max(normais.length, copa.length);
-
-    for (let i = 0; i < max; i++) {
-        if (normais[i]) jogos.push(normais[i]);
-        if (copa[i]) jogos.push(copa[i]);
-    }
-
-    indice = 0;
-    mostrarJogo(indice);
-
-    clearInterval(intervalo);
-    intervalo = setInterval(proximo, 5000);
-
-})
-.catch(err => {
-    console.error(err);
-    card.innerHTML = "<div class='titulo'>Erro ao carregar jogos</div>";
-});
-
-
-
 let noticias = [];
 const card0 = document.getElementById("card0");
 const prevBtn0 = document.getElementById("prev0");
 const nextBtn0 = document.getElementById("next0");
+let lastUSD = null;
+let lastWDO = null;
+let lastWIN = null;
+let activeEffects = []; 
+let isEffectActive = true;
+let calendarDate = new Date();
+let selectedDate = new Date();
+const olhoEsquerdo = document.getElementById("olhoEsquerdo");
+const olhoDireito = document.getElementById("olhoDireito");
+const container = document.getElementById('container');
+const risadas = ['haha', 'ha', 'ha ha', 'HaHa'];
+let seguindoMouse = false;
+let posicaoInicial = { x: olhoEsquerdo.offsetLeft, y: olhoEsquerdo.offsetTop };
+const avatarLink = document.querySelector('.avatar-link');
+const avatar = document.getElementById('container');
+const iframe = document.getElementById("background-video");
+const videoLocal = document.getElementById("video-local");
+const source = document.getElementById("background-source");
+const apiKeyback = "bd2aa057407fb66d24136dab032d5bb8";
+const cityback = "Jacupiranga";
+let estado = "home";
+let bloqueadoNoite = false;
+const closeBtn = document.querySelector('.close-btn');
+const profiles = document.querySelectorAll('.profile');
+const exportBtn = document.getElementById('export-btn');
+const importBtn = document.getElementById('import-btn');
+const olhoEsquerdo2 = document.getElementById('olhoEsquerdo2');
+const olhoDireito2 = document.getElementById('olhoDireito2');
+const perfilBtn = document.getElementById("perfil-btn");
+const perfilContainer = document.getElementById("perfil-container");
+const fecharBtn = document.getElementById("fechar-btn");
+const importarBtn = document.getElementById("importar-btn");
+const exportarBtn = document.getElementById("exportar-btn");
+const nomePerfil = document.getElementById("nome-perfil");
+const foto = document.getElementById("foto-perfil");
+const perfilSelector = document.getElementById("perfil-selector");
+const alturaPerfil = document.getElementById("altura-perfil");
+const pesoPerfil = document.getElementById("peso-perfil");
+const apiKey2 = 'bd2aa057407fb66d24136dab032d5bb8'; // Sua chave de API
+const city = 'Jacupiranga'; // A cidade para a qual você deseja buscar a previsão do tempo
+const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey2}`;
+nextBtn0.addEventListener("click", () => { proximo0(); resetIntervalo(); });
+prevBtn0.addEventListener("click", () => { anterior0(); resetIntervalo(); });
 
-// Mostrar notícia atual
+const recomendacoes = [
+    "Dica: Mantenha-se hidratado e faça pausas regulares.",
+    "Dica: Lembre-se de alongar-se durante o trabalho.",
+    "Dica: Organize sua agenda para aumentar a produtividade.",
+    "Dica: Reserve um tempo para atividades que você gosta.",
+    "Dica: Encontre tempo para relaxar e cuidar de si mesmo.",
+    "Dica: Seja gentil consigo mesmo e com os outros."
+];
+
+const seasons = [
+    {
+        name: 'spring',
+        start: { month: 8, day: 23 },
+        end: { month: 11, day: 21 },
+        message: '🌸 Bem-vindo à Primavera! 🌼'
+    },
+    {
+        name: 'summer',
+        start: { month: 11, day: 22 },
+        end: { month: 2, day: 20 },
+        message: '☀️ É Verão! Aproveite o calor! 🌴'
+    },
+    {
+        name: 'autumn',
+        start: { month: 2, day: 21 },
+        end: { month: 5, day: 20 },
+        message: '🍂 Outono chegou! O ar fresco está no ar. 🍁'
+    },
+    {
+        name: 'winter',
+        start: { month: 5, day: 21 },
+        end: { month: 8, day: 22 },
+        message: '❄️ Inverno chegou! Prepare-se para o frio! 🧣'
+    }
+];
+
+const recomendacao = recomendacoes[Math.floor(Math.random() * recomendacoes.length)];
+let currentSeason = '';
+
 function mostrarNoticia(i) {
     const noticia = noticias[i];
     if (!noticia) return;
@@ -223,29 +96,21 @@ function mostrarNoticia(i) {
 `;
 }
 
-// Avançar
 function proximo0() {
     indice = (indice + 1) % noticias.length;
     mostrarNoticia(indice);
 }
 
-// Voltar
 function anterior0() {
     indice = (indice - 1 + noticias.length) % noticias.length;
     mostrarNoticia(indice);
 }
 
-// Botões
-nextBtn0.addEventListener("click", () => { proximo0(); resetIntervalo(); });
-prevBtn0.addEventListener("click", () => { anterior0(); resetIntervalo(); });
-
-// Resetar intervalo automático
 function resetIntervalo() {
     clearInterval(intervalo);
     intervalo = setInterval(proximo0, 5000);
 }
 
-// Puxar notícias do G1 via RSS2JSON
 fetch("https://api.rss2json.com/v1/api.json?rss_url=https://g1.globo.com/rss/g1/")
     .then(res => res.json())
     .then(data => {
@@ -258,344 +123,171 @@ fetch("https://api.rss2json.com/v1/api.json?rss_url=https://g1.globo.com/rss/g1/
         card0.innerHTML = "<div class='titulo'>Erro ao carregar notícias</div>";
     });
 
+function exibirSaudacao() {
+    const elemento = document.getElementById("recomendacoes");
+    const hoje = new Date();
 
-// Função para alternar o menu
-function toggleMenu() {
-    const menu = document.getElementById('overlayMenu');
-    const chat = document.querySelector('.chat');
-    const isOpen = menu.classList.contains('open');
-    
-    menu.classList.toggle('open', !isOpen);
-    chat.classList.toggle('shift', !isOpen);
-    document.body.style.overflow = isOpen ? 'auto' : 'hidden'; // Atualiza o scroll da página
-    menu.setAttribute('aria-hidden', isOpen ? 'true' : 'false'); // Atualiza o status de acessibilidade
-}
+    const dia = hoje.getDate();
+    const mes = hoje.getMonth() + 1;
+    const hora = hoje.getHours();
 
-function toggleMenu2() {
-    const menu = document.getElementById('overlayMenu2');
-    const chat = document.querySelector('.chat');
-    const isOpen = menu.classList.contains('open');
-    
-    menu.classList.toggle('open', !isOpen);
-    chat.classList.toggle('shift', !isOpen);
-    document.body.style.overflow = isOpen ? 'auto' : 'hidden'; // Atualiza o scroll da página
-    menu.setAttribute('aria-hidden', isOpen ? 'true' : 'false'); // Atualiza o status de acessibilidade
-}
+    elemento.style.display = "block";
 
-// Função para abrir e fechar o menu ao pressionar "ESC"
-function handleEscapeKey(event) {
-    if (event.key === "Escape") {
-        const menu1 = document.getElementById('overlayMenu');
-        const menu2 = document.getElementById('overlayMenu2');
+    // 🎂 ANIVERSÁRIOS - PRIORIDADE 1
+    const aniversariantes = birthdays.filter(b =>
+        b.day === dia && b.month === mes
+    );
 
-        if (menu1.classList.contains('open')) {
-            toggleMenu(); // Fecha o menu se estiver aberto
-        } else if (menu2.classList.contains('open')) {
-            toggleMenu2(); // Fecha o segundo menu se estiver aberto
-        }
-    }
-}
-
-// Adicione o listener para o evento de tecla
-document.addEventListener('keydown', handleEscapeKey);
-
-// Função para lidar com a tecla pressionada no campo de entrada
-function handleKeyPress(event) {
-    const inputText = document.getElementById('inputText');
-
-    if (event.key === 'Enter' && event.shiftKey) {
-        // Adiciona uma nova linha
-        event.preventDefault(); // Previne o comportamento padrão de Enter
-        inputText.value += '\n'; // Adiciona uma nova linha no valor da entrada de texto
-    } else if (event.key === 'Enter' && !event.shiftKey) {
-        // Envia a mensagem
-        event.preventDefault();  // Impede a ação padrão de enviar um formulário (se houver)
-        sendMessage();  // Chama a função sendMessage() para enviar a mensagem
-    }
-}
-
-// Adiciona o listener para a tecla "Enter" e "Shift + Enter"
-document.getElementById('inputText').addEventListener('keypress', handleKeyPress);
-
-// Exemplo da função sendMessage para enviar a mensagem
-function sendMessage() {
-  const inputText = document.getElementById('inputText');
-  const message = inputText.value.trim(); // Captura o valor e remove espaços desnecessários
-
-  if (message === "") return; // Se a mensagem estiver vazia, não faz nada
-
-  // Exibir "digitando..." antes de enviar
-  updateStatus('Digitando...');
-
-  // Envia a mensagem para a API
-  sendMessageToAPI(message);
-
-  // Limpa o campo de entrada após o envio
-  inputText.value = '';
-
-  console.log("Mensagem enviada: ", message); // Registra no console a mensagem enviada
-}
-
-// Exemplo de função para lidar com a tecla "Escape" (opcional)
-function handleEscapeKey(event) {
-    if (event.key === 'Escape') {
-        document.getElementById('inputText').value = ''; // Limpa o campo de entrada ao pressionar "Escape"
-    }
-}
-
-// Adicionar um listener para a tecla "Escape"
-document.addEventListener('keydown', handleEscapeKey);
-
-// Função para falar um texto em português
-function falar(texto) {
-    const synth = window.speechSynthesis;
-    synth.cancel(); // evita sobreposição/repetição
-
-    const utterance = new SpeechSynthesisUtterance(texto);
-    utterance.lang = 'pt-BR';
-    utterance.rate = 0.95;
-    utterance.pitch = 1.1;
-    utterance.volume = 1;
-
-    let jaFalou = false;
-
-    function escolherVoz() {
-        if (jaFalou) return;
-        jaFalou = true;
-
-        const vozes = synth.getVoices();
-
-        const vozFeminina = vozes.find(voz =>
-            voz.name.includes("Francisca")//||
-            //voz.name.includes("Thalita")
+    if (aniversariantes.length > 0) {
+        const mensagens = aniversariantes.map(b =>
+            b.name === "J2+"
+                ? "🎉 Hoje é meu aniversário! 🎂"
+                : `🎉 Parabéns, ${b.name}! 🎂`
         );
 
-        utterance.voice = vozFeminina || vozes.find(v => v.lang === 'pt-BR');
-        synth.speak(utterance);
+        elemento.innerHTML = `
+            <span class="typing-animation">
+                ${mensagens.join("<br>")}
+            </span>
+        `;
 
-        synth.onvoiceschanged = null; // remove o listener
+        const fala = aniversariantes.map(b =>
+            b.name === "J2+"
+                ? "Hoje é meu aniversário! Que dia incrível!"
+                : `Parabéns, ${b.name}! Espero que seu dia seja incrível!`
+        ).join(" ");
+
+        falar(fala);
+        createConfetti();
+        return;
     }
 
-    if (synth.getVoices().length === 0) {
-        synth.onvoiceschanged = escolherVoz;
-    } else {
-        escolherVoz();
+    // 🎄 NATAL
+    if (dia === 25 && mes === 12) {
+        elemento.innerHTML = `
+            <span class="typing-animation">
+                🎄 Feliz Natal! 🎅
+            </span>
+        `;
+
+        falar("Feliz Natal! Que sua noite seja mágica e cheia de alegria!");
+        createSnowflakes();
+        return;
     }
-}
 
-// Saudação
-const saudacoesIniciais = [
-    "Preparando as coisas... Olá, estou à sua disposição!",
-    "Aguarde um instante... Olá",
-    "Iniciando o sistema... Pronto",
-    "Preparando configurações... Olá, estou à disposição!",
-    "Carregando recursos... Olá, como posso ser útil?",
-    "Aguarde um momento... Olá, estou aqui para ajudar!"
-];
+    // 🎉 VÉSPERA DE ANO NOVO
+    if (dia === 31 && mes === 12) {
+        elemento.innerHTML = `
+            <span class="typing-animation">
+                Prepare-se para a virada do ano! 🎉
+            </span>
+        `;
 
-const saudacaoInicial =
-    saudacoesIniciais[Math.floor(Math.random() * saudacoesIniciais.length)];
-
-if (!location.hash) {
-  falar(saudacaoInicial);
-}
-
-// Recomendação inicial
-const recomendacoes = [
-    "Dica: Mantenha-se hidratado e faça pausas regulares.",
-    "Dica: Lembre-se de alongar-se durante o trabalho.",
-    "Dica: Organize sua agenda para aumentar a produtividade.",
-    "Dica: Reserve um tempo para atividades que você gosta.",
-    "Dica: Encontre tempo para relaxar e cuidar de si mesmo.",
-    "Dica: Seja gentil consigo mesmo e com os outros.",
-];
-const recomendacao = recomendacoes[Math.floor(Math.random() * recomendacoes.length)];
-document.getElementById('recomendacoes').innerText = recomendacao;
-
-// Função para adicionar animação de piscar nos olhos
-function piscarOlhos() {
-    const olhoEsquerdo = document.getElementById('olhoEsquerdo');
-    const olhoDireito = document.getElementById('olhoDireito');
-    olhoEsquerdo.classList.add('piscando');
-    olhoDireito.classList.add('piscando');
-    setTimeout(() => {
-        olhoEsquerdo.classList.remove('piscando');
-        olhoDireito.classList.remove('piscando');
-    }, 200);
-}
-
-// Piscar os olhos a cada 3 segundos
-setInterval(piscarOlhos, 3000);
-
-// Função para exibir status de carregamento
-function updateStatus(message) {
-    const status = document.getElementById('status');
-    status.style.display = 'block';
-    status.innerHTML = message;
-}
-
-// Variável global para armazenar o histórico de mensagens
-let messageHistory = [];
-
-async function sendMessage() {
-    const inputText = document.getElementById('inputText');
-    const message = inputText.value.trim();
-
-    if (!message) return; // Não envia mensagem vazia
-
-    // Adiciona a mensagem do usuário ao histórico
-    addMessageToChat(message, 'user');
-
-    // Limpa o input
-    inputText.value = '';
-
-    // Envia ao API
-    await sendMessageToAPI(message);
-}
-
-// Função para enviar a mensagem à API
-async function sendMessageToAPI(message) {
-    const sendButton = document.getElementById('sendButton');
-    const inputText = document.getElementById('inputText');
-
-    sendButton.disabled = true;
-    sendButton.style.cursor = 'not-allowed';
-    inputText.disabled = true;
-
-    try {
-        // Prepara o corpo com o histórico
-        const messages = messageHistory.map(msg => ({
-            role: msg.role,
-            content: msg.content
-        }));
-        // Adiciona a nova mensagem do usuário
-        messages.push({ role: 'user', content: message });
-
-        const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-            method: 'POST',
-            headers: {
-                Authorization: 'Bearer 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',
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                model: 'mistralai/mistral-7b-instruct',
-                messages: messages
-            })
+        document.querySelectorAll('.face, .avatar').forEach(el => {
+            el.style.backgroundColor = '#a083ff';
         });
 
-        if (!response.ok) {
-            throw new Error(`Erro HTTP! status: ${response.status}`);
+        const botao = document.getElementById('botao31Dezembro');
+        if (botao) botao.style.display = 'block';
+
+        falar("Prepare-se para a virada do ano! Que venha um novo ciclo cheio de oportunidades!");
+        return;
+    }
+
+    // 🎆 ANO NOVO
+    if (dia === 1 && mes === 1) {
+        elemento.innerHTML = `
+            <span class="typing-animation">
+                🎆 Feliz Ano Novo! 🎆
+            </span>
+        `;
+
+        document.querySelectorAll('.face, .avatar').forEach(el => {
+            el.style.backgroundColor = '#a083ff';
+        });
+
+        createConfetti();
+        falar("Feliz Ano Novo! Que este novo ano seja repleto de alegrias e realizações!");
+        return;
+    }
+
+    // 🌸 ESTAÇÕES DO ANO
+    const mesAtual = mes - 1;
+
+    let seasonEffect = '';
+    let seasonMessage = '';
+
+    for (const season of seasons) {
+        const { start, end } = season;
+
+        let isInSeason;
+
+        if (start.month > end.month) {
+            isInSeason =
+                (mesAtual > start.month ||
+                (mesAtual === start.month && dia >= start.day)) ||
+                (mesAtual < end.month ||
+                (mesAtual === end.month && dia <= end.day));
+        } else {
+            isInSeason =
+                (mesAtual > start.month ||
+                (mesAtual === start.month && dia >= start.day)) &&
+                (mesAtual < end.month ||
+                (mesAtual === end.month && dia <= end.day));
         }
 
-        const data = await response.json();
-        const reply = data.choices?.[0]?.message?.content || 'Sem resposta';
+        if (isInSeason) {
+            seasonEffect = season.name;
 
-        // Adiciona a resposta ao histórico
-        addMessageToChat(reply, 'bot');
+            if (mesAtual === start.month && dia === start.day) {
+                seasonMessage = season.message;
+            }
 
-        // Atualiza o histórico para o próximo ciclo
-        messageHistory.push({ role: 'assistant', content: reply });
-
-    } catch (e) {
-        console.error('Erro ao chamar a API:', e);
-        addMessageToChat('Erro ao se comunicar com a API.', 'bot');
-    } finally {
-        // Restaura o botão
-        sendButton.disabled = false;
-        sendButton.style.cursor = 'pointer';
-        document.getElementById('inputText').disabled = false;
-        // Rola para o final da conversa
-        scrollChatToBottom();
+            break;
+        }
     }
-}
 
-// Função para adicionar uma mensagem na interface
-function addMessageToChat(content, role) {
-    const chatArea = document.getElementById('chatArea');
+    // Ativa o efeito da estação
+    if (seasonEffect) {
+        activateSeasonEffect(seasonEffect);
+    }
 
-    const messageDiv = document.createElement('div');
-    messageDiv.classList.add('message');
+    currentSeason = seasonEffect;
 
-    if (role === 'user') {
-        messageDiv.classList.add('my-message');
+    // Mensagem somente no primeiro dia da estação
+    if (seasonMessage) {
+        elemento.innerHTML = `
+            <span class="typing-animation">
+                ${seasonMessage}
+            </span>
+        `;
+
+        falar(seasonMessage);
+        return;
+    }
+
+    // 🌞 SAUDAÇÃO NORMAL
+    let saudacaoBase = "";
+
+    if (hora >= 6 && hora < 12) {
+        saudacaoBase = "Bom dia! ";
+    } else if (hora >= 12 && hora < 18) {
+        saudacaoBase = "Boa tarde! ";
     } else {
-        messageDiv.classList.add('response-message');
+        saudacaoBase = "Boa noite! ";
     }
 
-    messageDiv.textContent = content;
-    chatArea.appendChild(messageDiv);
+    elemento.innerHTML = `
+        <span class="typing-animation">
+            ${saudacaoBase + perfilAtivo}
+        </span>
+    `;
+
+    // Após 5 segundos, exibe uma dica
+    setTimeout(() => {
+        elemento.innerText = recomendacao;
+    }, 5000);
 }
-
-// Função para rolar para o final
-function scrollChatToBottom() {
-    const chatArea = document.getElementById('chatArea');
-    chatArea.scrollTop = chatArea.scrollHeight;
-}
-
-// Função para atualizar a resposta na interface do usuário
-function updateLastResponse(response) {
-    const responseElement = document.getElementById('chatArea'); // ID do elemento de resposta
-    if (responseElement) {
-        responseElement.textContent = response;
-    }
-}
-
-// Função para identificar se o texto é código
-function isCode(text) {
-    const codePatterns = [
-        /```[\s\S]*```/,
-        /<\s*script.*>/,
-        /\bfunction\b|\bconst\b|\blet\b|\bvar\b/,
-        /\bdef\b|\bclass\b/
-    ];
-    
-    return codePatterns.some(pattern => pattern.test(text));
-}
-
-// Função para formatar o código com marcação HTML
-function formatCode(code) {
-    return `<pre><code>${escapeHtml(code)}</code></pre>`;
-}
-
-// Função para escapar caracteres especiais em HTML
-function escapeHtml(unsafe) {
-    return unsafe.replace(/[&<>"'`]/g, function (char) {
-        return `&#${char.charCodeAt(0)};`;
-    });
-}
-
-// Função para mostrar histórico de mensagens
-function showHistory(message, response) {
-    const historyBox = document.getElementById('chatArea');
-
-    const boxMyMessage = document.createElement('div');
-    boxMyMessage.className = 'message sent';
-    const myMessage = document.createElement('p');
-    myMessage.className = 'my-message';
-    myMessage.innerHTML = message;
-    boxMyMessage.appendChild(myMessage);
-    historyBox.appendChild(boxMyMessage);
-
-    const boxResponseMessage = document.createElement('div');
-    boxResponseMessage.className = 'message received';
-    const chatResponse = document.createElement('p');
-    chatResponse.className = 'response-message';
-
-    // Exibe a resposta formatada
-    chatResponse.innerHTML = response;
-
-    boxResponseMessage.appendChild(chatResponse);
-    historyBox.appendChild(boxResponseMessage);
-
-    historyBox.scrollTop = historyBox.scrollHeight;
-}
-
-// Inicializa funções após o carregamento do DOM
-document.addEventListener('DOMContentLoaded', function() {
-    document.addEventListener('keydown', handleEscapeKey);
-    window.handleKeyPress = handleKeyPress;
-    window.toggleMenu = toggleMenu;
-});
 
 document.addEventListener('DOMContentLoaded', async () => {
     await fetchTemperature();
@@ -622,9 +314,6 @@ async function fetchTemperature() {
     }
 }
 
-let effectsActive2 = true;  // Controla se os efeitos estão ativos ou não
-
-// Função para alternar os efeitos de clima
 function toggleWeatherEffects() {
   if (effectsActive2) {
     // Desativa os efeitos de clima
@@ -647,9 +336,6 @@ function toggleWeatherEffects() {
   // Alterna o estado
   effectsActive2 = !effectsActive2;
 }
-
-// Adicionando o event listener para o botão de alternância
-document.getElementById('toggleEffectButton2').addEventListener('click', toggleWeatherEffects);
 
 async function fetchWeatherForecast() {
   const apiKey = 'bd2aa057407fb66d24136dab032d5bb8';
@@ -739,16 +425,13 @@ async function fetchWeatherForecast() {
       // Verificando se é um clima de chuva e ativando o efeito de chuva
       if (weatherDescription.includes('rain') || weatherDescription.includes('drizzle') || weatherDescription.includes('shower')) {
         activateRainEffect(); // Ativando o efeito de chuva
-        deactivateCloudEffect(); // Garantindo que o efeito de nuvens será removido
       } else {
-        deactivateRainEffect(); // Desativando o efeito de chuva
       }
 
       // Verificando se é um clima com nuvens e ativando o efeito de nuvens
       if (weatherDescription.includes('clouds') || weatherDescription.includes('nuvens')) {
         activateCloudEffect(); // Ativando o efeito de nuvens
       } else {
-        deactivateCloudEffect(); // Removendo as nuvens
       }
 
     } else {
@@ -761,7 +444,6 @@ async function fetchWeatherForecast() {
   }
 }
 
-// Função para ativar o efeito de chuva
 function activateRainEffect() {
   for (let i = 0; i < 100; i++) {
     const raindrop = document.createElement('div');
@@ -771,13 +453,6 @@ function activateRainEffect() {
   }
 }
 
-// Função para desativar o efeito de chuva
-function deactivateRainEffect() {
-  const raindrops = document.querySelectorAll('.raindrop');
-  raindrops.forEach(raindrop => raindrop.remove());
-}
-
-// Função para ativar o efeito de nuvens
 function activateCloudEffect() {
   for (let i = 0; i < 5; i++) { // Número de nuvens a serem criadas
     const cloud = document.createElement('div');
@@ -788,12 +463,6 @@ function activateCloudEffect() {
     cloud.style.animationDuration = `${Math.random() * 20 + 30}s`; // Duração aleatória da animação
     document.body.appendChild(cloud);
   }
-}
-
-// Função para desativar o efeito de nuvens
-function deactivateCloudEffect() {
-  const clouds = document.querySelectorAll('.cloud');
-  clouds.forEach(cloud => cloud.remove());
 }
 
 async function fetchNews() {
@@ -827,25 +496,6 @@ async function fetchNews() {
         newsList.innerHTML = '<li>Erro ao carregar as notícias. Tente novamente mais tarde.</li>';
     }
 }
-
-function updateClock() {
-    const now = new Date();
-    const hours = String(now.getHours()).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    const seconds = String(now.getSeconds()).padStart(2, '0');
-
-    const clock = document.getElementById('clock');
-    clock.textContent = `${hours}:${minutes}:${seconds}`;
-}
-
-// Atualiza o relógio a cada segundo
-setInterval(updateClock, 1000);
-// Chama imediatamente
-updateClock();
-
-let lastUSD = null;
-let lastWDO = null;
-let lastWIN = null;
 
 function formatNumberBR(value) {
   return Number(value).toLocaleString("pt-BR");
@@ -908,141 +558,6 @@ async function atualizar() {
   }
 }
 
-setInterval(atualizar, 5000);
-atualizar();
-
-
-  let currentSeason = '';
-
-  // Função para verificar a estação atual e ativar efeitos
-  function checkSeason() {
-    const today = new Date();
-    const month = today.getMonth(); // Mês atual (0-11)
-    const day = today.getDate();    // Dia atual (1-31)
-
-    let seasonMessage = '';
-    let seasonEffect = '';
-
-    // Verifica o primeiro dia de cada estação
-
-    // Primavera: 22 de setembro a 21 de dezembro
-    if (month === 8 && day === 22) {
-      seasonMessage = "🌸 Bem-vindo à Primavera! 🌼";
-      seasonEffect = "spring";
-      seasonNotification = "Lembrete: Hoje é o primeiro dia da Primavera!";
-    }
-    // Verão: 22 de dezembro a 20 de março
-    else if (month === 11 && day === 22) {
-      seasonMessage = "☀️ É Verão! Aproveite o calor! 🌴";
-      seasonEffect = "summer";
-      seasonNotification = "Lembrete: Hoje é o primeiro dia do Verão!";
-    }
-    // Outono: 21 de março a 20 de junho
-    else if (month === 2 && day === 21) {
-      seasonMessage = "🍂 Outono chegou! O ar fresco está no ar. 🍁";
-      seasonEffect = "autumn";
-      seasonNotification = "Lembrete: Hoje é o primeiro dia do Outono!";
-    }
-    // Inverno: 21 de junho a 21 de setembro
-    else if (month === 5 && day === 21) {
-      seasonMessage = "❄️ Inverno chegou! Prepare-se para o frio! 🧣";
-      seasonEffect = "winter";
-      seasonNotification = "Lembrete: Hoje é o primeiro dia do Inverno!";
-    }
-
-    // Se for o primeiro dia da estação, exibe a mensagem e ativa o efeito
-    if (seasonMessage) {
-        document.getElementById('Text').innerText = seasonMessage;
-        document.getElementById('Message').style.display = 'block'; // Exibe a mensagem
-        activateSeasonEffect(seasonEffect);
-
-        // Adiciona a notificação de estação
-        notifications.push(seasonNotification);
-        document.getElementById("notificationCount").innerText = notifications.length;
-    }
-    currentSeason = seasonEffect;
-}
-
-function checkSeason2() {
-  const today = new Date();
-  const month = today.getMonth(); // Mês atual (0-11)
-  const day = today.getDate();    // Dia atual (1-31)
-
-  let seasonMessage = '';
-  let seasonEffect = '';
-  
-  // Definindo a data do primeiro e último dia de cada estação
-  const firstDays = {
-      spring: { month: 8, day: 23 },
-      summer: { month: 11, day: 23 },
-      autumn: { month: 2, day: 22 },
-      winter: { month: 5, day: 22 }
-  };
-  
-  const lastDays = {
-      spring: { month: 11, day: 21 },
-      summer: { month: 2, day: 20 },
-      autumn: { month: 5, day: 20 },
-      winter: { month: 8, day: 21 }
-  };
-
-  const seasons = ['spring', 'summer', 'autumn', 'winter'];
-
-  // Verifica em qual estação estamos com base na data de hoje
-  for (let season of seasons) {
-      let firstDay = firstDays[season];
-      let lastDay = lastDays[season];
-
-      // Verifica se estamos dentro da estação (depois do primeiro dia, antes do último dia)
-      if (
-        (month === firstDay.month && day >= firstDay.day) ||
-        (month > firstDay.month && month < lastDay.month) ||
-        (month === lastDay.month && day <= lastDay.day)
-    ) {
-        if (season === 'spring') {
-            seasonEffect = "spring";
-        } else if (season === 'summer') {
-            seasonEffect = "summer";
-        } else if (season === 'autumn') {
-            seasonEffect = "autumn";
-        } else if (season === 'winter') {
-            seasonEffect = "winter";
-        }
-
-        // Exibe o efeito da estação
-        activateSeasonEffect(seasonEffect);
-
-        // Notificação com o nome das estações traduzido para português
-        let seasonNameInPortuguese;
-        if (season === 'spring') {
-            seasonNameInPortuguese = 'Primavera';
-        } else if (season === 'summer') {
-            seasonNameInPortuguese = 'Verão';
-        } else if (season === 'autumn') {
-            seasonNameInPortuguese = 'Outono';
-        } else if (season === 'winter') {
-            seasonNameInPortuguese = 'Inverno';
-        }
-
-        // Adiciona a notificação com a estação traduzida
-        notifications.push(`Lembrete: Estamos no meio do ${seasonNameInPortuguese}!`);
-        document.getElementById("notificationCount").innerText = notifications.length;
-
-        break; // Sai do loop assim que encontrar a estação correta
-    }
-  }
-  currentSeason = seasonEffect;
-}
-
-// Variável para controlar os efeitos criados (deve ser definida globalmente)
-let activeEffects = []; // Inicializa o array global para armazenar os elementos criados
-
-// Variável para controlar se o efeito da estação está ativado ou não
-let isEffectActive = true;
-
-// Adiciona o event listener para o botão
-document.getElementById('toggleEffectButton').addEventListener('click', toggleSeasonEffect);
-
 function toggleSeasonEffect() {
     // Se o efeito estiver ativo, desative-o
     if (isEffectActive) {
@@ -1052,18 +567,12 @@ function toggleSeasonEffect() {
         // Remove os elementos criados para o efeito visual
         removeActiveEffects();
 
-        // Esconde a mensagem da estação
-        document.getElementById('Message').style.display = 'none';
-
         // Altera o ícone ou estilo do botão para refletir a mudança
         document.getElementById('toggleEffectButton').innerHTML = '<i class="fas fa-leaf"></i>';
 
     } else {
         // Caso o efeito esteja desativado, ativa-o de novo
         activateSeasonEffect(currentSeason); // 'currentSeason' precisa ser a estação ativa no momento
-
-        // Exibe a mensagem da estação
-        //document.getElementById('Message').style.display = 'block';
 
         // Altera o ícone ou estilo do botão
         document.getElementById('toggleEffectButton').innerHTML = '<i class="fas fa-leaf"></i>';
@@ -1073,16 +582,6 @@ function toggleSeasonEffect() {
     isEffectActive = !isEffectActive;
 }
 
-// Função para remover todos os efeitos ativos da página
-function removeActiveEffects() {
-    // Remove todos os elementos criados para os efeitos
-    activeEffects.forEach(effect => {
-        document.body.removeChild(effect);
-    });
-    activeEffects = []; // Limpa a lista de efeitos
-}
-
-// Função para ativar o efeito visual de cada estação
 function activateSeasonEffect(season) {
     // Remove todos os efeitos de estação anteriores
     document.body.classList.remove('spring', 'summer', 'autumn', 'winter');
@@ -1102,7 +601,6 @@ function activateSeasonEffect(season) {
     }
 }
 
-// Funções específicas de cada estação (você já tem funções como "createSnowflakes" e "createConfetti")
 function createSpringFlowers() {
     const numFlowers = 50;
     for (let i = 0; i < numFlowers; i++) {
@@ -1155,7 +653,6 @@ function createSnowflakes2() {
   }
 }
 
-// Função que calcula a data 15 dias antes de uma data (sem ano)
 function calculateReminderDate(month, day) {
   const currentYear = new Date().getFullYear();  // Usa o ano atual
   const reminderDate = new Date(currentYear, month, day); // Cria a data de notificação
@@ -1163,176 +660,12 @@ function calculateReminderDate(month, day) {
   return reminderDate;
 }
 
-// Função para extrair o mês e o dia de uma data
 function getMonthAndDay(date) {
   return { month: date.getMonth(), day: date.getDate() };
 }
 
-// Armazenar notificações (array de objetos)
-let notifications = [];
-
-// Datas importantes (sem ano, apenas mês e dia)
-const importantDates = [
-  { name: "Páscoa", month: 3, day: 20 },  // Páscoa (mês 3, dia 20) - exemplo sem o ano
-  { name: "Natal", month: 11, day: 25 },  // Natal (mês 11, dia 25)
-  // Adicione outras datas importantes conforme necessário
-];
-
-// Função para verificar se a data atual é 15 dias antes de algum feriado
-function checkForUpcomingHolidays() {
-  const today = new Date();
-  const todayMonthAndDay = getMonthAndDay(today);
-  let notificationCount = 0;
-  
-  importantDates.forEach(holiday => {
-    const reminderDate = calculateReminderDate(holiday.month, holiday.day);  // Usa mês e dia
-    const holidayMonthAndDay = { month: holiday.month, day: holiday.day };
-    const reminderMonthAndDay = getMonthAndDay(reminderDate);
-
-    // Verifica se hoje é 15 dias antes de algum feriado (compara apenas mês e dia)
-    if (todayMonthAndDay.month === reminderMonthAndDay.month && todayMonthAndDay.day === reminderMonthAndDay.day) {
-      // Adiciona a notificação à lista
-      notifications.push(`Lembrete: Faltam 15 dias para ${holiday.name}!`);
-      notificationCount++;
-    }
-  });
-
-  // Atualiza o contador de notificações
-  document.getElementById("notificationCount").innerText = notificationCount;
-}
-
-// Função para criar notificações relevantes a cada 10 minutos
-function createPeriodicNotification() {
-  // Mensagens de notificação personalizadas
-  const notificationsMessages = [
-      "⏰ Hora de dar uma pausa! Levante-se e movimente-se! 🚶",    // Lembrete de pausa
-      "💧 Beba água! Seu corpo precisa de hidratação!",             // Lembrete de hidratação
-      "📅 Lembre-se de revisar suas metas do dia! Está indo bem!"  // Lembrete de metas
-  ];
-
-  // Escolhe uma mensagem aleatória
-  const randomMessage = notificationsMessages[Math.floor(Math.random() * notificationsMessages.length)];
-
-  // Adiciona a notificação ao array de notificações
-  notifications.push(randomMessage);
-
-  // Atualiza o contador de notificações
-  document.getElementById("notificationCount").innerText = notifications.length;
-
-  // Exibe a notificação na interface (caso o modal esteja aberto)
-  if (document.getElementById("notificationModal").style.display === 'block') {
-      const notificationList = document.getElementById("notificationList");
-      const li = document.createElement("li");
-      li.textContent = randomMessage;
-      notificationList.appendChild(li);
-  }
-}
-
-// Função para abrir o modal e mostrar as notificações
-function openModalNotificar() {
-  const notificationList = document.getElementById("notificationList");
-  notificationList.innerHTML = '';  // Limpa a lista atual
-
-  // Adiciona cada notificação à lista no modal
-  notifications.forEach(notification => {
-    const li = document.createElement("li");
-    li.textContent = notification;
-    notificationList.appendChild(li);
-  });
-
-  // Exibe o modal
-  document.getElementById("notificationModal").style.display = 'block';
-}
-
-// Função para fechar o modal
-function closeModalNotify() {
-  document.getElementById("notificationModal").style.display = 'none';
-}
-
-// Verifica as notificações diariamente
-setInterval(checkForUpcomingHolidays, 24 * 60 * 60 * 1000);
-
-// Adiciona o evento de clique no ícone de notificação
-document.getElementById("notificationButton").addEventListener("click", openModalNotificar);
-
-// Verifica as notificações ao carregar a página
-document.addEventListener("DOMContentLoaded", checkForUpcomingHolidays);
-
-// Função para limpar as notificações
-function clearNotifications() {
-  notifications = [];  // Limpa o array de notificações
-  document.getElementById("notificationList").innerHTML = '';  // Limpa a lista no modal
-  document.getElementById("notificationCount").innerText = '0';  // Reseta o contador
-}
-
-// Adiciona o evento de clique no botão "Limpar Notificações"
-document.getElementById("clearNotificationsBtn").addEventListener("click", clearNotifications);
-
-// Seleciona elementos
-const perfilBtn = document.getElementById("perfil-btn");
-const perfilContainer = document.getElementById("perfil-container");
-const fecharBtn = document.getElementById("fechar-btn");
-const importarBtn = document.getElementById("importar-btn");
-const exportarBtn = document.getElementById("exportar-btn");
-const nomePerfil = document.getElementById("nome-perfil");
-const bioPerfil = document.getElementById("bio-perfil");
-const foto = document.getElementById("foto-perfil");
-const perfilSelector = document.getElementById("perfil-selector"); // O dropdown para seleção de perfil
-const alturaPerfil = document.getElementById("altura-perfil");
-const pesoPerfil = document.getElementById("peso-perfil");
-
-// Exibir e ocultar a tela de perfil
-perfilBtn.addEventListener("click", () => {
-  atualizarPerfil();
-  perfilContainer.style.display = "flex";
-});
-
-fecharBtn.addEventListener("click", () => {
-  perfilContainer.style.display = "none";
-});
-
-// Função de exportar perfil (JSON)
 exportarBtn.addEventListener("click", () => {
   const perfil = perfis[perfilAtivo];
-
-  // Atualiza dados do DOM no perfil
-  perfil.bio = bioPerfil.value;
-
-  const notesBox = document.getElementById('notesBox');
-  if (notesBox) {
-    perfil.notesLer = notesBox.value;
-  }
-
-  const musicPlaceNotesBox = document.getElementById('musicPlaceNotes1'); // Supondo que o id seja 'musicPlaceNotes1'
-  if (musicPlaceNotesBox) {
-    perfil.musicPlaceNotes1 = musicPlaceNotesBox.value; // Captura o conteúdo da área de notas do musicPlace
-  }
-
-  const gymNotesBox = document.getElementById('gymNotes'); // Supondo que o id seja 'gymNotes'
-  if (gymNotesBox) {
-    perfil.gymNotes = gymNotesBox.value; // Captura o conteúdo da área de notas do gym
-  }
-
-  const programadosTextarea = document.getElementById('programados');
-  if (programadosTextarea) {
-    perfil.programados = programadosTextarea.value;
-  }
-
-  const anotacoesTextarea = document.getElementById('anotacoes');
-  if (anotacoesTextarea) {
-    perfil.anotacoes = anotacoesTextarea.value;
-  }
-
-  const squadFilesBox = document.getElementById("squadFiles");
-  if (squadFilesBox) {
-    perfil.squadFiles = squadFilesBox.value;
-  }
-
-  // Atualiza localStorage
-  localStorage.setItem("bio" + perfilAtivo, perfil.bio);
-  if (perfil.notesLer) {
-    localStorage.setItem("notes-ler-" + perfilAtivo, perfil.notesLer);
-  }
 
   // Gera JSON para download
   const perfilJSON = JSON.stringify(perfil, null, 2);
@@ -1350,7 +683,6 @@ exportarBtn.addEventListener("click", () => {
   }, 100);
 });
 
-// Função de importar perfil
 importarBtn.addEventListener("click", () => {
   const input = document.createElement("input");
   input.type = "file";
@@ -1369,25 +701,6 @@ importarBtn.addEventListener("click", () => {
           // Salva dados no localStorage
           if (dadosImportados.bio)
             localStorage.setItem("bio" + perfilAtivo, dadosImportados.bio);
-
-          if (dadosImportados.notesLer)
-            localStorage.setItem("notes-ler-" + perfilAtivo, dadosImportados.notesLer);
-
-          if (dadosImportados.musicPlaceNotes1)
-            localStorage.setItem("musicPlaceNotes1-" + perfilAtivo, dadosImportados.musicPlaceNotes1);
-
-          if (dadosImportados.gymNotes)
-            localStorage.setItem("gymNotes-" + perfilAtivo, dadosImportados.gymNotes); // Salva as anotações de gym
-
-          if (dadosImportados.programados)
-            localStorage.setItem("programados-" + perfilAtivo, dadosImportados.programados);
-
-          if (dadosImportados.anotacoes)
-            localStorage.setItem("anotacoes-" + perfilAtivo, dadosImportados.anotacoes);
-
-          if (dadosImportados.squadFiles) {
-            localStorage.setItem("squadFiles-" + perfilAtivo, dadosImportados.squadFiles);
-          }
 
           if (dadosImportados.nivel !== undefined)
             localStorage.setItem("nivel" + perfilAtivo, dadosImportados.nivel);
@@ -1408,24 +721,6 @@ importarBtn.addEventListener("click", () => {
   input.click();
 });
 
-// Atualiza os dados do perfil ao editar a bio
-bioPerfil.addEventListener("input", () => {
-  const perfil = perfis[perfilAtivo];
-  perfil.bio = bioPerfil.value;
-  // Atualiza a localStorage também se necessário
-  localStorage.setItem("bio" + perfilAtivo, perfil.bio);
-});
-
-// Quando o usuário mudar a seleção no dropdown, alteramos o perfil ativo
-perfilSelector.addEventListener("change", (event) => {
-  perfilAtivo = event.target.value;
-  localStorage.setItem("perfilAtivo", perfilAtivo);
-
-  // Atualiza os dados do perfil e da interface (XP, nível, progresso etc.)
-  atualizarPerfil();
-  atualizarInterface();
-});
-
 function calcularIdade(anoNascimento) {
   const anoAtual = new Date().getFullYear();
   return anoAtual - anoNascimento;
@@ -1442,9 +737,6 @@ function atualizarPerfil() {
   foto.src = perfil.foto;
 
   nomePerfil.textContent = perfil.nome;
-  bioPerfil.textContent = perfil.bio;
-
-  bioPerfil.disabled = perfilAtivo !== "Joaquim";
 
   // Gênero
   document.getElementById("sexo-perfil").value = perfil.genero;
@@ -1457,18 +749,7 @@ function atualizarPerfil() {
   alturaPerfil.value = perfil.altura;
   pesoPerfil.value = perfil.peso;
 
-  // Recupera a bio salva no localStorage (se houver)
-  const bioSalva = localStorage.getItem("bio" + perfilAtivo);
-  if (bioSalva) {
-    perfil.bio = bioSalva;
-  }
-
   nomePerfil.textContent = perfil.nome;
-  bioPerfil.value = perfil.bio;
-
-  if (perfilAtivo === "Joaquim") {
-    bioPerfil.disabled = false;
-  }
 
   // Mensagem sobre o perfil
   const imc = calcularIMC(perfil.peso, perfil.altura).toFixed(1);
@@ -1483,84 +764,26 @@ function atualizarPerfil() {
   perfil.nivel = parseInt(localStorage.getItem("nivel" + perfilAtivo)) || 1;
   perfil.xp = parseInt(localStorage.getItem("xp" + perfilAtivo)) || 0;
 
-  const notesBox = document.getElementById("notesBox");
-if (notesBox) {
-  notesBox.value = perfis[perfilAtivo].notesLer || "";
-}
-  
-const musicPlaceNotesBox = document.getElementById("musicPlaceNotes1"); // Aqui o id pode ser diferente
-  if (musicPlaceNotesBox) {
-    // Carrega as anotações específicas do musicPlace
-    musicPlaceNotesBox.value = perfil.musicPlaceNotes1 || "";
-  }
-
-  const gymNotesBox = document.getElementById("gymNotes"); // Aqui o id pode ser diferente
-  if (gymNotesBox) {
-    // Carrega as anotações do gym
-    gymNotesBox.value = perfil.gymNotes || "";
-  }
-
-  const programadosBox = document.getElementById("programados");
-  if (programadosBox) {
-    programadosBox.value = localStorage.getItem("programados-" + perfilAtivo) || "";
-  }
-
-  const anotacoesBox = document.getElementById("anotacoes");
-  if (anotacoesBox) {
-    anotacoesBox.value = localStorage.getItem("anotacoes-" + perfilAtivo) || "";
-  }
-
-  const squadFilesBox = document.getElementById("squadFiles");
-  if (squadFilesBox) {
-    squadFilesBox.value = localStorage.getItem("squadFiles-" + perfilAtivo) ||"";
-  }
-
   nomePerfil.textContent = perfil.nome;
-  bioPerfil.value = perfil.bio;
-  bioPerfil.disabled = perfilAtivo !== "Joaquim";
 }
 
-// Define um intervalo para exibir a notificação a cada 10 minutos (600.000 ms)
-setInterval(createPeriodicNotification, 10 * 60 * 1000); // 10 minutos em milissegundos
+const birthdays = [
+    { name: "Pipoca", month: 1, day: 24 },
+    { name: "Joaquim", month: 2, day: 5 },
+    { name: "Heloah", month: 6, day: 5 },
+    { name: "Joaquim, pelo Aniversário de Batismo", month: 2, day: 22 },
+    { name: "Vitória", month: 6, day: 4 },
+    { name: "Adeir", month: 9, day: 7 },
+    { name: "Paula", month: 10, day: 24 },
+    { name: "Namoro", month: 10, day: 24 },
+    { name: "J2+", month: 9, day: 2 },
+    { name: "J2: Nova", month: 5, day: 12 },
+    { name: "Rhafael", month: 5, day: 31 },
+    { name: "Miguel", month: 3, day: 10 },
+    { name: "Klaton", month: 6, day: 27 }
+];
 
-// Inicializa o perfil ao carregar a página
-document.addEventListener("DOMContentLoaded", () => {
-  perfilSelector.value = perfilAtivo; // Mostra o perfil ativo
-  atualizarPerfil();
-  createPeriodicNotification();
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-  const calenButton = document.querySelector('#calendarButton');
-  const calendar = document.getElementById('calendar');
-  const calendarGrid = document.getElementById('calendarGrid');
-  const yearDisplay = document.getElementById('year');
-  const prevYear = document.getElementById('prevYear');
-  const nextYear = document.getElementById('nextYear');
-
-  if (!calenButton || !calendar || !calendarGrid || !yearDisplay || !prevYear || !nextYear) {
-    console.error("Um ou mais elementos esperados estão ausentes no DOM!");
-    return;
-  }
-
-  const birthdays = [
-        { name: "Pipoca", month: 1, day: 24 },     // 24 de janeiro
-        { name: "Joaquim", month: 2, day: 5 },     // 5 de fevereiro
-        { name: "Heloah", month: 6, day: 5 },     // 5 de julho
-        { name: "Joaquim, pelo Aniversário de Batismo", month: 2, day: 22 },     // 22 de fevereiro
-        { name: "Vitória", month: 6, day: 4 },     // 4 de julho
-        { name: "Adeir", month: 9, day: 7 },       // 7 de setembro
-        { name: "Paula", month: 10, day: 24 },     // 24 de outubro
-        { name: "Namoro", month: 10, day: 24 },     // 24 de outubro
-
-    { name: "J2+", month: 9, day: 2 },   // 2 Setembro 2024
-    { name: "J2: Nova", month: 5, day: 12 },   // 12 Maio 2023
-    { name: "Rhafael", month: 5, day: 31 },  // 31 Maio 2025
-    { name: "Miguel", month: 3, day: 10 },// 10 Março 2025
-    { name: "Klaton", month: 6, day: 27 } // 27 Junho 2025
-  ];
-
-  const specialEvents = [
+const specialEvents = [
     { name: "Independência do Brasil", month: 9, day: 7 },
     { name: "Natal", month: 12, day: 25 },
     { name: "Ano Novo", month: 1, day: 1 },
@@ -1573,222 +796,220 @@ document.addEventListener("DOMContentLoaded", () => {
     { name: "Finados", month: 11, day: 2 },
     { name: "Dia da Consciência Negra", month: 11, day: 20 },
     { name: "Dia dos Namorados", month: 6, day: 12 },
-
-    // Eventos pessoais
     { name: "Casamento dos Pais (Civil)", month: 11, day: 14 },
     { name: "Casamento dos Pais (Religioso)", month: 11, day: 15 },
-    { name: "Formatura do Joaquim", month: 12, day: 16 }, // de 2025
-
-    // Eventos móveis
+    { name: "Formatura do Joaquim", month: 12, day: 16 },
     { name: "Páscoa", type: "movel", rule: "domingo de páscoa" },
     { name: "Sexta-feira 13", type: "movel", rule: "sexta-feira dia 13" },
     { name: "Dia da Bíblia", type: "movel", rule: "2º domingo de dezembro" },
-    
-    // Vésperas
     { name: "Véspera de Natal", month: 12, day: 24 },
     { name: "Véspera de Ano Novo", month: 12, day: 31 },
-
-      // Datas comemorativas
-      { name: "Dia Internacional da Mulher", month: 3, day: 8 },
-      { name: "Dia das Crianças", month: 10, day: 12 },
-      { name: "Dia do Homem", month: 7, day: 15 },
-      { name: "Dia da Mentira", month: 4, day: 1 },
-
-      // Datas móveis
-      { name: "Dia das Mães", type: "movel", rule: "2º domingo de maio" },
-      { name: "Dia dos Pais", type: "movel", rule: "2º domingo de agosto" },
+    { name: "Dia Internacional da Mulher", month: 3, day: 8 },
+    { name: "Dia das Crianças", month: 10, day: 12 },
+    { name: "Dia do Homem", month: 7, day: 15 },
+    { name: "Dia da Mentira", month: 4, day: 1 },
+    { name: "Dia das Mães", type: "movel", rule: "2º domingo de maio" },
+    { name: "Dia dos Pais", type: "movel", rule: "2º domingo de agosto" }
 ];
 
-  let currentYear = new Date().getFullYear();
-  let currentMonth = new Date().getMonth(); // Mês atual (0 = Janeiro, 1 = Fevereiro, ...)
+const monthNames = [
+    "Janeiro", "Fevereiro", "Março", "Abril",
+    "Maio", "Junho", "Julho", "Agosto",
+    "Setembro", "Outubro", "Novembro", "Dezembro"
+];
 
-  function renderDaysInMonth(monthIndex, year, monthName) {
-    const messageBox = document.getElementById("Message");
-    const messageText = document.getElementById("Text");
-    calendarGrid.innerHTML = ''; // Limpa o grid atual
-    const daysInMonth = new Date(year, monthIndex + 1, 0).getDate(); // Obtém a quantidade de dias no mês
-    const title = document.createElement('div');
-    title.textContent = `${monthName} ${year}`;
-    title.style.fontWeight = 'bold';
-    title.style.marginBottom = '10px';
-    calendarGrid.appendChild(title);
-  
-    // Obtém a data atual
-    const today = new Date();
-    const currentDay = today.getDate();
-    const currentMonth = today.getMonth(); // O mês atual (0 = Janeiro, 1 = Fevereiro, ...)
-  
-    for (let day = 1; day <= daysInMonth; day++) {
-      const dayDiv = document.createElement('div');
-      dayDiv.textContent = day;
-      dayDiv.style.border = '1px solid #ccc';
-      dayDiv.style.padding = '10px';
-      dayDiv.style.margin = '5px';
-      dayDiv.style.display = 'inline-block';
-      dayDiv.style.cursor = 'pointer';
-  
-      // Verifica se é o dia atual
-      if (monthIndex === currentMonth && day === currentDay) {
-        dayDiv.style.backgroundColor = '#825dff'; // Cor de fundo especial para o dia atual
-        dayDiv.style.fontWeight = 'bold'; // Pode aplicar negrito no texto também
-      }
+function getEaster(year) {
+    const a = year % 19;
+    const b = Math.floor(year / 100);
+    const c = year % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
 
-      const date = new Date(year, monthIndex, day);
-      const isFriday13 = date.getDay() === 5 && day === 13;
-  
-      // Verifica se é um aniversário ou evento especial
-      const birthday = birthdays.find(b => b.month === monthIndex + 1 && b.day === day);
-      let event = specialEvents.find(e => e.month === monthIndex + 1 && e.day === day);
+    const month = Math.floor((h + l - 7 * m + 114) / 31);
+    const day = ((h + l - 7 * m + 114) % 31) + 1;
 
-      if (birthday) {
-        dayDiv.style.backgroundColor = '#6e9bff'; // Destaca o dia com cor
-        dayDiv.textContent += ` 🎉 ${birthday.name}`;
-      }
-  
-      if (event) {
-        dayDiv.style.backgroundColor = '#9877f1'; // Destaca o dia com cor diferente
-        dayDiv.textContent += ` ✨ ${event.name}`;
-      }
+    return new Date(year, month - 1, day);
+}
 
-      if (isFriday13) {
-        dayDiv.style.backgroundColor = '#000';
-        dayDiv.style.color = '#fff';
-        dayDiv.textContent += " 👻 Sexta-feira 13";
+function getNthSunday(year, month, n) {
+    const first = new Date(year, month - 1, 1);
+    const offset = (7 - first.getDay()) % 7;
 
-        event = { name: "Sexta-feira 13 👻" };
+    return new Date(year, month - 1, 1 + offset + (n - 1) * 7);
+}
 
-        if (monthIndex === currentMonth && day === currentDay) {
-          let message = `👻 Hoje é Sexta-feira 13! (${day} de ${monthName}, ${year})`;
-          messageText.textContent = message;
-          messageBox.style.display = "block";
+function getEvents(year, month, day) {
+    const events = [];
+
+    birthdays.forEach(event => {
+        if (event.month === month && event.day === day) {
+            events.push({ name: event.name, type: "birthday" });
         }
-      }
-  
-      dayDiv.addEventListener('click', () => {
-        let message = `Dia ${day} de ${monthName}, ${year}`;
-        if (birthday) message += ` - Aniversário de ${birthday.name}`;
-        if (event) message += ` - Evento especial: ${event.name}`;
-        alert(message);
-      });
-  
-      calendarGrid.appendChild(dayDiv);
+    });
+
+    specialEvents.forEach(event => {
+        if (event.month && event.month === month && event.day === day) {
+            events.push({ name: event.name, type: "special" });
+        }
+
+        if (event.type === "movel") {
+            let date = null;
+
+            if (event.rule === "domingo de páscoa") {
+                date = getEaster(year);
+            }
+
+            if (event.rule === "sexta-feira dia 13") {
+                if (day === 13 && new Date(year, month - 1, 13).getDay() === 5) {
+                    events.push({ name: event.name, type: "special" });
+                }
+            }
+
+            if (event.rule === "2º domingo de dezembro") {
+                date = getNthSunday(year, 12, 2);
+            }
+
+            if (event.rule === "2º domingo de maio") {
+                date = getNthSunday(year, 5, 2);
+            }
+
+            if (event.rule === "2º domingo de agosto") {
+                date = getNthSunday(year, 8, 2);
+            }
+
+            if (date && date.getFullYear() === year &&
+                date.getMonth() + 1 === month &&
+                date.getDate() === day) {
+                events.push({ name: event.name, type: "special" });
+            }
+
+            // Sexta-feira Santa: dois dias antes da Páscoa
+            if (event.rule === "domingo de páscoa") {
+                const friday = new Date(date);
+                friday.setDate(friday.getDate() - 2);
+
+                if (friday.getMonth() + 1 === month && friday.getDate() === day) {
+                    events.push({ name: "Sexta-feira Santa", type: "special" });
+                }
+            }
+        }
+    });
+
+    return events;
+}
+
+function renderCalendar() {
+    const year = calendarDate.getFullYear();
+    const month = calendarDate.getMonth();
+
+    document.getElementById("calendarTitle").innerText =
+        `${monthNames[month]} de ${year}`;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const totalDays = new Date(year, month + 1, 0).getDate();
+
+    const today = new Date();
+    const container = document.getElementById("calendarDays");
+
+    container.innerHTML = "";
+
+    for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("div");
+        empty.className = "calendar-day empty";
+        container.appendChild(empty);
     }
 
-    const backButton = document.createElement('button');
-    backButton.textContent = "Voltar";
-    backButton.style.padding = '10px';
-    backButton.style.cursor = 'pointer';
-    backButton.addEventListener('click', renderCalendar2);
-    calendarGrid.appendChild(backButton);
-  }
+    for (let day = 1; day <= totalDays; day++) {
+        const date = new Date(year, month, day);
+        const events = getEvents(year, month + 1, day);
 
-  function renderCalendar() {
-    yearDisplay.textContent = currentYear;
-    calendarGrid.innerHTML = '';
-    const months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
-  
-    // Exibe os meses de forma simples, com o clique para ver os dias
-    months.forEach((month, index) => {
-      const monthDiv = document.createElement('div');
-      monthDiv.textContent = month;
-      if (index === currentMonth) {
-        monthDiv.style.fontWeight = 'bold'; // Destaque para o mês atual
-        monthDiv.style.backgroundColor = '#825dff'; // Cor de fundo para destaque
-      }
-      monthDiv.addEventListener('click', () => renderDaysInMonth(index, currentYear, month));
-      calendarGrid.appendChild(monthDiv);
-    });
-  
-    // Exibe diretamente os dias do mês atual
-    renderDaysInMonth(currentMonth, currentYear, months[currentMonth]);
-  }
-  
-  function renderCalendar2() {
-    yearDisplay.textContent = currentYear;
-    calendarGrid.innerHTML = '';
-    const months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
-  
-    // Exibe os meses de forma simples, com o clique para ver os dias
-    months.forEach((month, index) => {
-      const monthDiv = document.createElement('div');
-      monthDiv.textContent = month;
-      if (index === currentMonth) {
-        monthDiv.style.fontWeight = 'bold'; // Destaque para o mês atual
-        monthDiv.style.backgroundColor = '#825dff'; // Cor de fundo para destaque
-      }
-      monthDiv.addEventListener('click', () => renderDaysInMonth(index, currentYear, month));
-      calendarGrid.appendChild(monthDiv);
-    });
-  }
+        const cell = document.createElement("div");
+        cell.className = "calendar-day";
 
-  calenButton.addEventListener('click', () => {
-    calendar.style.display =
-        calendar.style.display === 'none' ? 'block' : 'none';
+        if (
+            day === today.getDate() &&
+            month === today.getMonth() &&
+            year === today.getFullYear()
+        ) {
+            cell.classList.add("today");
+        }
+
+        if (events.length) {
+            cell.classList.add("has-event");
+        }
+
+        if (
+            day === selectedDate.getDate() &&
+            month === selectedDate.getMonth() &&
+            year === selectedDate.getFullYear()
+        ) {
+            cell.classList.add("selected");
+        }
+
+        cell.innerText = day;
+
+        cell.onclick = () => {
+            selectedDate = new Date(year, month, day);
+            renderCalendar();
+            showEvents(year, month + 1, day);
+        };
+
+        container.appendChild(cell);
+    }
+
+    showEvents(
+        selectedDate.getFullYear(),
+        selectedDate.getMonth() + 1,
+        selectedDate.getDate()
+    );
+}
+
+function showEvents(year, month, day) {
+    const events = getEvents(year, month, day);
+    const container = document.getElementById("calendarEvents");
+
+    container.innerHTML = `
+        <h3>📅 ${day} de ${monthNames[month - 1]}</h3>
+    `;
+
+    if (!events.length) {
+        container.innerHTML += "<p>Nenhum evento nesta data.</p>";
+        return;
+    }
+
+    events.forEach(event => {
+        const div = document.createElement("div");
+
+        div.className = "calendar-event " + event.type;
+        div.innerText =
+            (event.type === "birthday" ? "🎂 " : "📌 ") + event.name;
+
+        container.appendChild(div);
+    });
+}
+
+function changeMonth(direction) {
+    calendarDate = new Date(
+        calendarDate.getFullYear(),
+        calendarDate.getMonth() + direction,
+        1
+    );
+
+    selectedDate = new Date(
+        calendarDate.getFullYear(),
+        calendarDate.getMonth(),
+        1
+    );
 
     renderCalendar();
-});
-
-  prevYear.addEventListener('click', () => {
-    currentYear--;
-    renderCalendar2();
-  });
-
-  nextYear.addEventListener('click', () => {
-    currentYear++;
-    renderCalendar2();
-  });
-
-  renderCalendar();
-
-  function enviarLembrete(nome, data) {
-
-    emailjs.send(
-        "service_h7dkvii",
-        "template_jbmujjv",
-        {
-            para_email: "jqm5049@gmail.com",
-            aniversario_nome: nome,
-            aniversario_data: data,
-            mensagem_extra: "Mensagem gerada automaticamente pela J2 System 🧠"
-        }
-    )
-    .then(() => {
-        console.log("Lembrete enviado!");
-    })
-    .catch(err => {
-        console.error("Erro ao enviar:", err);
-    });
 }
-
-function verificarAniversariosHoje() {
-
-    const hoje = new Date();
-    const dia = hoje.getDate();
-    const mes = hoje.getMonth() + 1;
-
-    birthdays.forEach(pessoa => {
-
-        if (pessoa.day === dia && pessoa.month === mes) {
-
-            enviarLembrete(
-                pessoa.name,
-                `${dia}/${mes}`
-            );
-        }
-    });
-}
-
-  verificarAniversariosHoje();
-});
-
-
-const olhoEsquerdo = document.getElementById("olhoEsquerdo");
-const olhoDireito = document.getElementById("olhoDireito");
-const container = document.getElementById('container');
-const risadas = ['haha', 'ha', 'ha ha', 'HaHa'];
-
-const olhoEsquerdo2 = document.getElementById('olhoEsquerdo2');
-const olhoDireito2 = document.getElementById('olhoDireito2');
 
 container2.addEventListener('mouseenter', () => {
     criarRisadinha();
@@ -1823,10 +1044,6 @@ function criarRisadinha() {
     }, 2000);
 }
 
-let seguindoMouse = false;
-let posicaoInicial = { x: olhoEsquerdo.offsetLeft, y: olhoEsquerdo.offsetTop };  // Armazena a posição inicial dos olhos
-
-// Função para simular o piscar
 function piscar() {
     olhoEsquerdo.style.transition = "height 0.1s ease-in";
     olhoDireito.style.transition = "height 0.1s ease-in";
@@ -1841,10 +1058,6 @@ function piscar() {
     }, 100);
 }
 
-// Pisca a cada 5 segundos
-setInterval(piscar, 5000);
-
-// Função para alternar o comportamento de seguir o mouse
 function toggleSeguirMouse() {
     seguindoMouse = !seguindoMouse;
 
@@ -1859,7 +1072,6 @@ function toggleSeguirMouse() {
     }
 }
 
-// Função que move os olhos para a posição do mouse
 function seguirMouse(event) {
   const avatarRect = container.getBoundingClientRect();
   const eyeRadiusX = olhoEsquerdo.offsetWidth / 2;
@@ -1893,9 +1105,6 @@ function seguirMouse(event) {
   moverOlhoIndependente(olhoDireito);
 }
 
-const avatarLink = document.querySelector('.avatar-link');
-const avatar = document.getElementById('container');
-
 avatar.addEventListener('mouseleave', () => {
     if (seguindoMouse) {
         resetarPosicaoOlhos();
@@ -1908,7 +1117,6 @@ avatarLink.addEventListener('mouseleave', () => {
     }
 });
 
-// Função para resetar a posição dos olhos suavemente com margin-left: 10px
 function resetarPosicaoOlhos() {
   // Restaura a posição inicial dos olhos com transição suave e desloca 10px para a esquerda
   olhoEsquerdo.style.transition = "transform 0.5s ease-out";
@@ -1920,156 +1128,19 @@ function resetarPosicaoOlhos() {
   olhoDireito.style.transform = `translate(${posicaoInicial.x + deslocamentoX}px, ${posicaoInicial.y}px)`;
 }
 
-// Adiciona o evento de clique para alternar entre seguir e parar de seguir o mouse
-container.addEventListener('click', toggleSeguirMouse);
-
-        function updateDate2() {
-    const now = new Date();
-    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    let formattedDate = now.toLocaleDateString('pt-br', options);
-
-    // Remove "-feira" dos dias da semana
-    formattedDate = formattedDate.replace(/segunda-feira|terça-feira|quarta-feira|quinta-feira|sexta-feira/gi, function (match) {
-        return match.replace('-feira', '');
-    });
-
-    document.getElementById('date').textContent = formattedDate;
-}
-
-// Chama as funções ao carregar a página e a cada segundo
-updateDate2();
- 
-    function buttonClick(...urls) {
-    urls.forEach(url => {
-        if (url) window.open(url, "_blank");
-    });
-}
-
-            let timeInSeconds = 0;
-            let timerId;
-            let isTimerRunning = false;
-    
-            function updateTimer() {
-                const hours = Math.floor(timeInSeconds / 3600);
-                const minutes = Math.floor((timeInSeconds % 3600) / 60);
-                const seconds = timeInSeconds % 60;
-    
-                document.getElementById("timer").textContent = 
-                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-                timeInSeconds++;
-            }
-    
-            function toggleTimer() {
-                if (isTimerRunning) {
-                    clearInterval(timerId);
-                    isTimerRunning = false;
-                    document.getElementById("startButton").innerHTML = '<i class="fas fa-play"></i> Iniciar';
-                } else {
-                    timerId = setInterval(updateTimer, 1000);
-                    isTimerRunning = true;
-                    document.getElementById("startButton").innerHTML = '<i class="fas fa-pause"></i> Pausar';
-                }
-            }
-    
-            function timerDone() {
-                clearInterval(timerId);
-                isTimerRunning = false;
-                timeInSeconds = 0;
-                document.getElementById("timer").textContent = "00:00:00";
-                document.getElementById("startButton").innerHTML = '<i class="fas fa-play"></i> Iniciar';
-    
-                ganharXp(10);
-                mostrarXpGanho(10);
-            }
-    
-            function mostrarXpGanho(xp) {
-                let xpElement = document.getElementById("xp-gain");
-                xpElement.textContent = `+${xp} XP`;
-                xpElement.style.display = "block";
-                setTimeout(() => {
-                    xpElement.style.display = "none";
-                }, 1500);
-            }
-
-const habitXP = {
-            "sunday": 90,
-            "monday": 90,
-            "tuesday": 110,
-            "wednesday": 110,
-            "thursday": 100,
-            "friday": 100,
-            "saturday": 110
-        };
-
-        function mostrarXP(day) {
-    const xp = habitXP[day];
-
-    // Cria o elemento flutuante
-    const popup = document.createElement("div");
-    popup.className = "xp-popup";
-    popup.textContent = `+${xp} XP`;
-
-    // Coloca dentro do modal
-    const modalContent = document.querySelector("#modal-rafa .modal-content");
-    modalContent.appendChild(popup);
-
-    // Posiciona no centro do modal ou perto do botão clicado
-    const btn = document.getElementById(day + "-btn");
-    const rect = btn.getBoundingClientRect();
-    const modalRect = modalContent.getBoundingClientRect();
-    
-    popup.style.left = `${rect.left - modalRect.left + rect.width/2}px`;
-    popup.style.top = `${rect.top - modalRect.top - 20}px`;
-
-    // Remove após animação
-    setTimeout(() => {
-        popup.remove();
-    }, 1000);
-}
-
-        function addXP(day) {
-            const xp = habitXP[day];
-            ganharXp(xp); // Chama a função ganharXp do nivel.js para adicionar XP
-            mostrarXP(day);
-            atualizarInterface();
-        }
-
-        document.getElementById("sunday-btn").addEventListener("click", function() { addXP("sunday"); });
-        document.getElementById("monday-btn").addEventListener("click", function() { addXP("monday"); });
-        document.getElementById("tuesday-btn").addEventListener("click", function() { addXP("tuesday"); });
-        document.getElementById("wednesday-btn").addEventListener("click", function() { addXP("wednesday"); });
-        document.getElementById("thursday-btn").addEventListener("click", function() { addXP("thursday"); });
-        document.getElementById("friday-btn").addEventListener("click", function() { addXP("friday"); });
-        document.getElementById("saturday-btn").addEventListener("click", function() { addXP("saturday"); });
-
-// Mapeamento de botões e modals
 const modals = {
-  rafa: {
-    btn: document.getElementById("rafa-btn"),
-    modal: document.getElementById("modal-rafa"),
-    fechar: document.getElementById("fechar-rafa")
-  },
   back: {
     btn: document.getElementById("back-btn"),
     modal: document.getElementById("modal-back"),
     fechar: document.getElementById("fechar-back")
-  },
-  manual: {
-    btn: document.getElementById("manual-btn"),
-    modal: document.getElementById("modal-manual"),
-    fechar: document.getElementById("fechar-manual")
 }
 };
 
 const titulos = {
-  rafa: "Rafa",
-  back: "Background",
-  manual: "Manual J2",
+  back: "Back",
 };
 
 function atualizarTitulo(hash) {
-    const favicon = document.getElementById("favicon");
-
     if (titulos[hash]) {
         document.title = titulos[hash];
     } else {
@@ -2077,7 +1148,6 @@ function atualizarTitulo(hash) {
     }
 }
 
-// Função para fechar todas modals
 function fecharTodasModals() {
   Object.values(modals).forEach(m => {
     if (m.modal) {
@@ -2096,7 +1166,6 @@ Object.values(modals).forEach(m => {
     }
 });
 
-// Função para abrir modal principal
 function abrirModal(nome) {
   document.querySelectorAll(".modal").forEach(m => m.style.display = "none"); // fecha todas
   const modal = document.getElementById("modal-" + nome);
@@ -2104,7 +1173,6 @@ function abrirModal(nome) {
   location.hash = nome;
 }
 
-// Fechar modal
 document.querySelectorAll(".close-modal").forEach(btn => {
   btn.onclick = () => {
     const nome = btn.dataset.modal;
@@ -2122,35 +1190,10 @@ document.querySelectorAll("[id^='fechar-']").forEach(fecharBtn => {
     };
 });
 
-// Abrir submodals
-document.querySelectorAll(".open-submodal").forEach(btn => {
-  btn.onclick = () => {
-    const nome = btn.dataset.submodal;
-    const submodal = document.getElementById(nome);
-    if(submodal) submodal.style.display = "block";
-  };
-});
-
-// Fechar submodals
-document.querySelectorAll(".close-submodal").forEach(btn => {
-  btn.onclick = () => {
-    const nome = btn.dataset.submodal;
-    const submodal = document.getElementById(nome);
-    if(submodal) submodal.style.display = "none";
-  };
-});
-
-// Lidar com hash na URL
 window.addEventListener("load", () => {
   const hash = location.hash.replace("#", "");
-  
   atualizarTitulo(hash); // 👈 adiciona isso
-
-  if (hash.startsWith("study-")) {
-    document.getElementById(hash).style.display = "block";
-  } else if(hash) {
-    abrirModal(hash);
-  }
+  abrirModal(hash);
 });
 
 window.addEventListener("hashchange", () => {
@@ -2167,134 +1210,14 @@ window.addEventListener("hashchange", () => {
   }
 });
 
-        document.addEventListener('DOMContentLoaded', function() {
-    const backgroundMusic = document.getElementById('backgroundMusic');
-    const toggleMusicBtn = document.getElementById('toggleMusicBtn');
-    const headphoneDiv = document.getElementById('headphone');
-    const musicNotesContainer = document.getElementById('music-notes-container');
-    let isPlaying = false;
-
-    const birthdays = [
-        { name: "Pipoca", month: 1, day: 24 },     // 24 de janeiro
-        { name: "Joaquim", month: 2, day: 5 },     // 5 de fevereiro
-        { name: "Heloah", month: 6, day: 5 },     // 5 de julho
-        { name: "Joaquim, pelo Aniversário de Batismo", month: 2, day: 22 },     // 22 de fevereiro
-        { name: "Vitória", month: 6, day: 4 },     // 4 de julho
-        { name: "Adeir", month: 9, day: 7 },       // 7 de setembro
-        { name: "Paula", month: 10, day: 24 },     // 24 de outubro
-        { name: "Namoro", month: 10, day: 24 },     // 24 de outubro
-
-        { name: "J2+", month: 9, day: 2 }, // 2 Setembro 2024
-        { name: "J2", month: 5, day: 12 }, // 12 Maio 2023
-        { name: "Rhafael", month: 5, day: 31 }, // 31 Maio 2025
-        { name: "Miguel", month: 3, day: 10 }, // 10 Março 2025
-        { name: "Klaton", month: 6, day: 27 } // 27 Junho 2025
-    ];
-
-    function isChristmasTime() {
-        const now = new Date();
-        const month = now.getMonth();
-        const day = now.getDate();
-        return (day === 25 && month === 11); // Mês de dezembro é 11
-    }
-
-    function isBirthday() {
-        const now = new Date();
-        const currentMonth = now.getMonth() + 1; // Janeiro é 1
-        const currentDay = now.getDate();
-
-        for (const birthday of birthdays) {
-            if (birthday.month === currentMonth && birthday.day === currentDay) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-});
-
-// Obtendo os elementos
-const closeBtn = document.querySelector('.close-btn');
-const profiles = document.querySelectorAll('.profile');
-const chatContainer = document.getElementById('chat-container');
-const noteBox = document.getElementById('note-box');
-const noteTextarea = document.getElementById('note-textarea');
-const exportBtn = document.getElementById('export-btn');
-const importBtn = document.getElementById('import-btn');
-const importFileInput = document.getElementById('import-file');
-
-// Função para fechar o modal
-closeBtn.addEventListener('click', function() {
-  modal.style.display = 'none';
-});
-
-    document.querySelector('.avatar').addEventListener('click', function(event) {
-    event.preventDefault();
-
-    const chat = document.querySelector('.chat');
-    const objetivos = document.querySelector('.objetivos-panel');
-    const mapa = document.querySelector('.map-card')
-
-    chat.classList.toggle('expanded');
-
-    if (chat.classList.contains('expanded')) {
-        objetivos.style.display = 'none';
-        mapa.style.display = 'none';
-    } else {
-        objetivos.style.display = '';
-        mapa.style.display = '';
-        
-        // Se fechar o chat, também sai do modo tela cheia
-        chat.classList.remove('fullscreen');
-    }
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-    const chat = document.querySelector('.chat');
-    const maximizeButton = document.querySelector('#maximizeButton');
-
-    if (window.location.hash === '#chat') {
-        chat.classList.add('expanded');
-        chat.classList.add('fullscreen');
-
-        maximizeButton.textContent = '✕';
-
-        document.querySelector('.objetivos-panel').style.display = 'none';
-        document.querySelector('.map-card').style.display = 'none';
-    }
-});
-
-
-
-document.querySelector('#maximizeButton').addEventListener('click', function() {
-    const chat = document.querySelector('.chat');
-
-    chat.classList.toggle('fullscreen');
-
-    if (chat.classList.contains('fullscreen')) {
-        this.textContent = '✕';
-
-        // Adiciona #chat na URL
-        window.location.hash = 'chat';
-    } else {
-        this.textContent = '⛶';
-
-        // Remove #chat da URL
-        history.replaceState(null, null, window.location.pathname + window.location.search);
-    }
-});
-
-    // Função para abrir o modal
 function openModal(modalId) {
   document.getElementById(modalId).style.display = "block";
 }
 
-// Função para fechar o modal
 function closeModal(modalId) {
   document.getElementById(modalId).style.display = "none";
 }
 
-// Fecha o modal se o usuário clicar fora dele
 window.onclick = function(event) {
   var modals = document.getElementsByClassName("modal");
   for (var i = 0; i < modals.length; i++) {
@@ -2303,154 +1226,8 @@ window.onclick = function(event) {
     }
   }
 }
-    
-    document.getElementById("openClock").addEventListener("click", function() {
-    window.open("#back", "_blank");
-  });
 
-  document.getElementById("openWifi").addEventListener("click", function() {
-    window.open("https://fast.com/", "_blank");
-  });
-
-        const autocompleteInput = document.getElementById('inputText');
-    
-        const suggestions = [
-            "Olá, pode me ajudar?", "Gostaria de mais informações sobre esse tópico.", "Posso fazer uma pergunta?", "Preciso de assistência.", "Você pode me enviar mais detalhes?"
-        ];
-    
-        autocompleteInput.addEventListener('keydown', function (event) {
-            if (event.key === 'Tab') {
-                event.preventDefault(); // Evita o comportamento padrão da tecla "Tab"
-                const currentText = autocompleteInput.value.toLowerCase();
-                const suggestion = suggestions.find(s => s.toLowerCase().startsWith(currentText));
-    
-                if (suggestion) {
-                    autocompleteInput.value = suggestion; // Autocompleta a sugestão
-                }
-            }
-        });
-        function abrirSites() {
-            window.open('https://www.msn.com/pt-br/channel/topic/Not%C3%ADcias/tp-Y_fdac555d-4ec2-428a-88e4-cb891ca7d5e9?ocid=msedgntp&cvid=3f0353edefc5487287d80c53e966368a&ei=29', '_blank');
-            window.open('https://www.bing.com/maps/traffic?setlang=pt-br&FORM=ntptra&cvid=8e0de91695834c0c99ca877c7c74130f&ocid=msedgntp&cp=-24.695375%7E-47.974205&lvl=12.0&detectedloc=-24.7069149017334%7E-48.01025390625&detectedlocacc=3122.047119140625&trafficcontent=insights&trffeatures=clpaipredux3&trafficcontent=insights&trffeatures=clpaipredux3&ei=18', '_blank'); // Coloque o segundo site aqui
-        }
-        function toggleDropdown() {
-    var dropdown = document.getElementById("dropdownNoticias");
-    // Alterna entre mostrar e esconder o dropdown
-    if (dropdown.style.display === "block") {
-        dropdown.style.display = "none";
-    } else {
-        dropdown.style.display = "block";
-    }
-}
-
-// Fechar o dropdown se clicar fora dele
-window.onclick = function(event) {
-    if (!event.target.matches('.texto')) {
-        var dropdowns = document.getElementsByClassName("dropdown-content");
-        for (var i = 0; i < dropdowns.length; i++) {
-            var openDropdown = dropdowns[i];
-            if (openDropdown.style.display === "block") {
-                openDropdown.style.display = "none";
-            }
-        }
-    }
-}
-        // Função para verificar os aniversários
-        function checkBirthday() {
-    // Defina os aniversários com nome, mês e dia
-    const birthdays = [
-        { name: "Pipoca", month: 1, day: 24 },     // 24 de janeiro
-        { name: "Joaquim", month: 2, day: 5 },     // 5 de fevereiro
-        { name: "Heloah", month: 6, day: 5 },     // 5 de julho
-        { name: "Joaquim, pelo Aniversário de Batismo", month: 2, day: 22 },     // 22 de fevereiro
-        { name: "Vitória", month: 6, day: 4 },     // 4 de julho
-        { name: "Adeir", month: 9, day: 7 },       // 7 de setembro
-        { name: "Paula", month: 10, day: 24 },     // 24 de outubro
-        { name: "Namoro", month: 10, day: 24 },     // 24 de outubro
-    ];
-
-    // Obtém a data atual
-    const today = new Date();
-    const todayMonth = today.getMonth() + 1; // Mês atual (1-12)
-    const todayDay = today.getDate();        // Dia atual (1-31)
-
-    let message = '';
-
-    // Verifica se a data de hoje é o aniversário de alguém
-    birthdays.forEach(birthday => {
-        if (todayMonth === birthday.month && todayDay === birthday.day) {
-            message = `🎉 Parabéns, ${birthday.name}! 🎂`; // Cria uma mensagem personalizada
-            falar(`Parabéns, ${birthday.name}! Espero que seu dia seja incrível!`); // Faz o navegador falar
-
-            // Adiciona a notificação de aniversário
-            notifications.push(`Hoje é o aniversário de ${birthday.name}! 🎉`);
-
-            // Exibe a notificação no ícone de notificação
-            document.getElementById("notificationCount").innerText = notifications.length;
-        }
-    });
-
-    // Se algum aniversário for hoje, exibe a mensagem
-    if (message) {
-        document.getElementById('Text').innerText = message; // Atualiza o texto da mensagem
-        document.getElementById('Message').style.display = 'block'; // Exibe o div
-        document.getElementById('Hat').style.display = 'inline'; // Exibe o chapéu
-
-        // Criar confetes
-        createConfetti();
-    }
-}
-
-            function checkBirthday2() {
-    // Defina os novos aniversários com nome, mês e dia
-    const birthdays = [
-        { name: "J2+", month: 9, day: 2 },   // 2 Setembro 2024
-        { name: "J2", month: 5, day: 12 },    // 12 Maio 2023
-        { name: "Rhafael", month: 5, day: 31 },  // 31 Maio 2025
-        { name: "Miguel", month: 3, day: 10 },// 10 Março 2025
-        { name: "Klaton", month: 6, day: 27 } // 27 Junho 2025
-    ];
-
-    // Obtém a data atual
-    const today = new Date();
-    const todayMonth = today.getMonth() + 1; // Mês atual (1-12)
-    const todayDay = today.getDate();        // Dia atual (1-31)
-
-    let message = '';
-
-    // Verifica se a data de hoje é o aniversário de alguém
-    birthdays.forEach(birthday => {
-        if (todayMonth === birthday.month && todayDay === birthday.day) {
-            if (birthday.name === "j2+") {
-                message = `🎉 Hoje é meu aniversário! 🎂`; // Mensagem especial para j2+
-                falar("Hoje é meu aniversário! Que dia incrível!"); // Faz o navegador falar
-            } else {
-                message = `🎉 Parabéns, ${birthday.name}! 🎂`; // Mensagem normal
-                falar(`Parabéns, ${birthday.name}! Espero que seu dia seja incrível!`); // Faz o navegador falar
-            }
-
-            // Adiciona a notificação de aniversário
-            notifications.push(`Hoje é o aniversário de ${birthday.name}! 🎉`);
-
-            // Exibe a notificação no ícone de notificação
-            document.getElementById("notificationCount").innerText = notifications.length;
-        }
-    });
-
-    // Se algum aniversário for hoje, exibe a mensagem
-    if (message) {
-        document.getElementById('Text').innerText = message; // Atualiza o texto da mensagem
-        document.getElementById('Message').style.display = 'block'; // Exibe o div
-        document.getElementById('Hat').style.display = 'inline'; // Exibe o chapéu
-
-        // Criar confetes
-        createConfetti();
-    }
-}
-
-
-        // Função para criar confetes
-        function createConfetti() {
+function createConfetti() {
             const numConfetti = 100; // Número de confetes
 
             for (let i = 0; i < numConfetti; i++) {
@@ -2465,10 +1242,9 @@ window.onclick = function(event) {
                 // Adiciona o confete ao corpo da página
                 document.body.appendChild(confetti);
             }
-        }
+}
 
-        // Função para criar flocos de neve
-        function createSnowflakes() {
+function createSnowflakes() {
             const numSnowflakes = 60; // Número de flocos de neve
 
             for (let i = 0; i < numSnowflakes; i++) {
@@ -2484,126 +1260,7 @@ window.onclick = function(event) {
                 // Adiciona o floco de neve ao corpo da página
                 document.body.appendChild(snowflake);
             }
-        }
-
-        function startChristmasEffect() {
-    const music = document.getElementById('backgroundMusic');
-    music.play().then();
 }
-
-        // Função para verificar o Natal e ativar o efeito
-        function checkChristmas() {
-        const today = new Date();
-
-        // Verifica se é 25 de dezembro
-        if (today.getDate() === 25 && today.getMonth() === 11) { // Dezembro é mês 11 (base 0)
-            // Exibe a mensagem de Natal
-            const christmasMessage = "🎄 Feliz Natal! 🎅";
-            document.getElementById('Text').innerText = christmasMessage;
-            document.getElementById('Message').style.display = 'block';
-            document.getElementById('Gorro').style.display = 'block'; // Mostrar o gorro
-
-            // Mensagem falada
-            falar("Feliz Natal! Que sua noite seja mágica e cheia de alegria!");
-
-            // Toca música de fundo em loop
-            // startChristmasEffect()
-
-            // Cria os flocos de neve
-            createSnowflakes();
-        }
-    }
-
-    function checkNewYear() {
-  const today = new Date();
-
-  // Verifica se é 31 de dezembro
-  if (today.getDate() === 31 && today.getMonth() === 11) { // Dezembro é mês 11 (base 0)
-    const message = "Prepare-se para a virada do ano! 🎉";
-    document.getElementById('Text').innerText = message;
-    document.getElementById('Message').style.display = 'block';
-
-    // Mudar a cor do rosto para dourado (sinal de celebração)
-    document.querySelector('.face').style.backgroundColor = '#a083ff';
-    document.querySelector('.avatar').style.backgroundColor = '#a083ff';
-
-    // Função que exibe o botão apenas no dia 31 de dezembro
-    document.getElementById('botao31Dezembro').style.display = 'block'; // Exibe o botão
-    
-    // Mensagem falada
-    falar("Prepare-se para a virada do ano! Que venha um novo ciclo cheio de oportunidades!");
-  }
-
-  // Verifica se é 1º de janeiro
-  else if (today.getDate() === 1 && today.getMonth() === 0) { // Janeiro é mês 0 (base 0)
-    const newYearMessage = "🎆 Feliz Ano Novo! 🎆";
-    document.getElementById('Text').innerText = newYearMessage;
-    document.getElementById('Message').style.display = 'block';
-
-    // Mudar a cor do rosto
-    document.querySelector('.face').style.backgroundColor = '#a083ff';
-    document.querySelector('.avatar').style.backgroundColor = '#a083ff';
-
-    // Criar confetes
-    createConfetti();
-
-    // Mensagem falada
-    falar("Feliz Ano Novo! Que este novo ano seja repleto de alegrias e realizações!");
-  }
-}
-
-    function exibirSaudacao() {
-    const horaAtual = new Date().getHours();
-    let saudacaoBase = "";
-
-    if (horaAtual >= 6 && horaAtual < 12) {
-        saudacaoBase = "Bom dia! ";
-    } else if (horaAtual >= 12 && horaAtual < 18) {
-        saudacaoBase = "Boa tarde! ";
-    } else {
-        saudacaoBase = "Boa noite! ";
-    }
-
-    const saudacaoCompleta = saudacaoBase + perfilAtivo;
-
-    const saudacaoElement = document.getElementById("saudacao");
-
-    // mostra a saudação
-    saudacaoElement.style.display = "block";
-    saudacaoElement.innerHTML = `<span class="typing-animation">${saudacaoCompleta}</span>`;
-
-    // após 5 segundos esconde
-    setTimeout(() => {
-        saudacaoElement.style.display = "none";
-    }, 5000);
-}
-
-// Chama a função quando a página for carregada
-        window.onload = function() {
-  checkBirthday();
-  checkBirthday2();
-  checkChristmas();
-  checkNewYear();
-  checkSeason();
-  checkSeason2();
-  exibirSaudacao();
-};
-
-const btnNoite = document.getElementById("btn-noite");
-const btnFundo = document.getElementById("btn-fundo");
-
-const iframe = document.getElementById("background-video");
-const videoLocal = document.getElementById("video-local");
-const source = document.getElementById("background-source");
-
-const loadingScreen = document.getElementById("loading-screen");
-
-/* ---------------- ESTADO ---------------- */
-
-let estado = "home";
-let bloqueadoNoite = false;
-
-/* ---------------- HOME ---------------- */
 
 function abrirHome() {
     estado = "home";
@@ -2629,125 +1286,6 @@ function abrirHome() {
     });
 }
 
-/* ---------------- NOITE ---------------- */
-
-function abrirNoite() {
-
-    if (bloqueadoNoite) return;
-
-    estado = "noite";
-    bloqueadoNoite = true;
-
-    iframe.style.display = "none";
-
-    videoLocal.src = "https://www.pexels.com/download/video/10216808/";
-    videoLocal.style.display = "block";
-
-    videoLocal.load();
-    videoLocal.play();
-
-    setTimeout(() => {
-
-        loadingScreen.style.display = "none";
-        bloqueadoNoite = false;
-
-    }, 3000);
-}
-
-function verificarBotaoNoite() {
-
-    const hora = new Date().getHours();
-
-    if (hora >= 17 || hora < 7) {
-        btnNoite.style.display = "block";
-    } else {
-        btnNoite.style.display = "none";
-    }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    abrirHome();
-
-    verificarBotaoNoite(); // <- IMPORTANTE
-
-    updateClock0();
-    updateDate0();
-    getTemperature0();
-
-    setInterval(updateClock0, 1000);
-    setInterval(updateDate0, 60000);
-    setInterval(getTemperature0, 600000);
-
-    // atualiza o botão todo minuto
-    setInterval(verificarBotaoNoite, 60000);
-});
-
-/* ---------------- FUNDO ---------------- */
-
-function abrirFundo() {
-
-    estado = "fundo";
-
-    videoLocal.style.display = "none";
-
-    iframe.style.display = "block";
-
-    atualizarFundoAutomatico();
-}
-
-/* ---------------- TOGGLE NOITE ---------------- */
-
-btnNoite.addEventListener("click", () => {
-
-    if (estado === "noite") {
-        abrirHome();
-    } else {
-        abrirNoite();
-    }
-});
-
-/* ---------------- TOGGLE FUNDO ---------------- */
-
-btnFundo.addEventListener("click", () => {
-
-    if (estado === "fundo") {
-        abrirHome();
-    } else {
-        abrirFundo();
-    }
-});
-
-/* ---------------- FUNDO YOUTUBE ---------------- */
-
-function atualizarFundoAutomatico() {
-
-    const hora = new Date().getHours();
-
-    if (hora >= 23 || hora < 6) {
-
-        iframe.style.display = "none";
-
-        videoLocal.src = "https://www.pexels.com/download/video/855205/";
-        videoLocal.style.display = "block";
-
-        videoLocal.load();
-        videoLocal.play();
-
-    } else {
-
-        iframe.style.display = "none";
-
-        videoLocal.src = "https://www.pexels.com/download/video/7762080/";
-        videoLocal.style.display = "block";
-
-        videoLocal.load();
-        videoLocal.play();
-    }
-}
-
-/* ---------------- RELÓGIO ---------------- */
-
 function updateClock0() {
 
     const now = new Date();
@@ -2757,8 +1295,6 @@ function updateClock0() {
         String(now.getMinutes()).padStart(2, "0") + ":" +
         String(now.getSeconds()).padStart(2, "0");
 }
-
-/* ---------------- DATA ---------------- */
 
 function updateDate0() {
 
@@ -2774,11 +1310,6 @@ function updateDate0() {
     document.getElementById("date0").textContent =
         data.replace("-feira", "");
 }
-
-/* ---------------- CLIMA ---------------- */
-
-const apiKeyback = "bd2aa057407fb66d24136dab032d5bb8";
-const cityback = "Jacupiranga";
 
 async function getTemperature0() {
 
@@ -2810,863 +1341,31 @@ async function getTemperature0() {
     }
 }
 
-/* ---------------- INICIALIZAÇÃO ---------------- */
-
 document.addEventListener("DOMContentLoaded", () => {
 
     abrirHome();
+    atualizarPerfil();
+    atualizarInterface();
 
     updateClock0();
     updateDate0();
-    getTemperature0();
+    renderCalendar();
 
     setInterval(updateClock0, 1000);
     setInterval(updateDate0, 60000);
+
+    getTemperature0();
     setInterval(getTemperature0, 600000);
+
+    exibirSaudacao();
+
+    atualizar();
+    setInterval(atualizar, 5000);
+
+    piscar();
+    setInterval(piscar, 5000);
+
+    if (container) {
+        container.addEventListener('click', toggleSeguirMouse);
+    }
 });
-
-document.querySelectorAll('.copy-box pre').forEach(texto => {
-
-    texto.addEventListener('click', async () => {
-
-        await navigator.clipboard.writeText(texto.innerText);
-
-        texto.style.color = '#8c52ff';
-
-        setTimeout(() => {
-            texto.style.color = '';
-        }, 500);
-
-    });
-
-});
-
-// ==========================================
-// TODAS AS MISSÕES DISPONÍVEIS
-// ==========================================
-
-const todasMissoes = [
-
-    {
-        titulo: "Publicar um projeto",
-        descricao: "Compartilhe uma nova criação",
-        xp: 10
-    },
-
-    {
-        titulo: "Criar uma peça 3D",
-        descricao: "Produza algo novo na impressora",
-        xp: 15
-    },
-
-    {
-        titulo: "Editar um projeto",
-        descricao: "Melhore ou finalize um projeto",
-        xp: 20
-    },
-
-    {
-        titulo: "Explorar novas ideias",
-        descricao: "Pesquise referências e inspirações",
-        xp: 25
-    },
-
-    {
-        titulo: "Criar um novo desenho",
-        descricao: "Comece uma ideia do zero",
-        xp: 15
-    },
-
-    {
-        titulo: "Organizar seus projetos",
-        descricao: "Deixe seus arquivos organizados",
-        xp: 10
-    },
-
-    {
-        titulo: "Aprender algo novo",
-        descricao: "Estude uma técnica diferente",
-        xp: 20
-    },
-
-    {
-        titulo: "Compartilhar uma ideia",
-        descricao: "Mostre uma ideia para a comunidade",
-        xp: 15
-    },
-
-    {
-        titulo: "Finalizar um projeto",
-        descricao: "Conclua algo que estava pendente",
-        xp: 30
-    },
-
-    {
-        titulo: "Explorar a comunidade",
-        descricao: "Veja projetos de outras pessoas",
-        xp: 10
-    },
-
-    {
-        titulo: "Criar uma inspiração",
-        descricao: "Salve algo que chamou sua atenção",
-        xp: 10
-    },
-
-    {
-        titulo: "Melhorar um projeto antigo",
-        descricao: "Atualize uma criação anterior",
-        xp: 25
-    },
-
-    {
-        titulo: "Experimentar uma técnica",
-        descricao: "Teste uma nova forma de criar",
-        xp: 20
-    },
-
-    {
-        titulo: "Criar algo diferente",
-        descricao: "Saia da rotina e experimente",
-        xp: 25
-    },
-
-    {
-        titulo: "Revisar seus projetos",
-        descricao: "Confira suas criações recentes",
-        xp: 10
-    },
-
-    {
-        titulo: "Publicar uma criação",
-        descricao: "Adicione uma criação ao seu perfil",
-        xp: 20
-    }
-
-];
-
-
-// ==========================================
-// MISSÕES ATUAIS
-// ==========================================
-
-let missoesAtuais = [];
-
-let concluidasHoje = 0;
-
-
-// ==========================================
-// EMBARALHAR
-// ==========================================
-
-function embaralhar(array) {
-
-    return array
-        .map(value => ({
-            value,
-            sort: Math.random()
-        }))
-        .sort((a, b) => a.sort - b.sort)
-        .map(({ value }) => value);
-
-}
-
-
-// ==========================================
-// ESCOLHER 4 MISSÕES
-// ==========================================
-
-function carregarMissoes() {
-
-    const embaralhadas = embaralhar(todasMissoes);
-
-    missoesAtuais = embaralhadas.slice(0, 4);
-
-    renderizarMissoes();
-
-}
-
-
-// ==========================================
-// MOSTRAR MISSÕES
-// ==========================================
-
-function renderizarMissoes() {
-
-    const lista = document.getElementById(
-        "objetivos-lista"
-    );
-
-    lista.innerHTML = "";
-
-
-    missoesAtuais.forEach((missao, index) => {
-
-        const objetivo = document.createElement("div");
-
-        objetivo.className = "objetivo";
-
-        objetivo.dataset.xp = missao.xp;
-
-        objetivo.innerHTML = `
-
-            <button
-                class="objetivo-check"
-                onclick="concluirObjetivo(this)"
-            >
-                ✓
-            </button>
-
-            <div class="objetivo-info">
-
-                <strong>
-                    ${missao.titulo}
-                </strong>
-
-                <span>
-                    ${missao.descricao}
-                </span>
-
-            </div>
-
-            <span class="objetivo-xp">
-                +${missao.xp} XP
-            </span>
-
-        `;
-
-        lista.appendChild(objetivo);
-
-    });
-
-}
-
-
-// ==========================================
-// CONCLUIR MISSÃO
-// ==========================================
-
-function concluirObjetivo(botao) {
-
-    const objetivo =
-        botao.closest(".objetivo");
-
-
-    // Evita clicar duas vezes
-
-    if (
-        objetivo.classList.contains("concluido")
-    ) {
-        return;
-    }
-
-
-    // XP
-
-    const xp = parseInt(
-        objetivo.dataset.xp
-    );
-
-
-    // Animação
-
-    objetivo.classList.add(
-        "concluido"
-    );
-
-
-    botao.innerHTML = "✓";
-
-
-    // Adiciona XP
-
-    ganharXp(xp);
-
-
-    // Atualiza contador
-
-    concluidasHoje++;
-
-    document.getElementById(
-        "objetivos-concluidos"
-    ).textContent = concluidasHoje;
-
-
-    // Espera animação terminar
-
-    setTimeout(() => {
-
-        substituirMissao(objetivo);
-
-    }, 400);
-
-}
-
-
-// ==========================================
-// SUBSTITUIR MISSÃO
-// ==========================================
-
-function substituirMissao(objetivo) {
-
-    const lista =
-        document.getElementById(
-            "objetivos-lista"
-        );
-
-
-    // Remove missão concluída
-
-    objetivo.remove();
-
-
-    // Descobre quais estão atualmente na tela
-
-    const titulosAtuais = [
-        ...document.querySelectorAll(
-            ".objetivo-info strong"
-        )
-    ].map(el => el.textContent.trim());
-
-
-    // Missões que ainda não estão na tela
-
-    const disponiveis =
-        todasMissoes.filter(
-            missao =>
-                !titulosAtuais.includes(
-                    missao.titulo
-                )
-        );
-
-
-    // Se ainda existem missões
-
-    if (disponiveis.length > 0) {
-
-        const novaMissao =
-            disponiveis[
-                Math.floor(
-                    Math.random() *
-                    disponiveis.length
-                )
-            ];
-
-
-        adicionarMissao(
-            novaMissao,
-            lista
-        );
-
-    }
-
-
-    // Garante que o contador visual continue certo
-
-    document.getElementById(
-        "objetivos-concluidos"
-    ).textContent = concluidasHoje;
-
-}
-
-
-// ==========================================
-// ADICIONAR NOVA MISSÃO
-// ==========================================
-
-function adicionarMissao(
-    missao,
-    lista
-) {
-
-    const objetivo =
-        document.createElement("div");
-
-
-    objetivo.className =
-        "objetivo entrando";
-
-
-    objetivo.dataset.xp =
-        missao.xp;
-
-
-    objetivo.innerHTML = `
-
-        <button
-            class="objetivo-check"
-            onclick="concluirObjetivo(this)"
-        >
-            ✓
-        </button>
-
-        <div class="objetivo-info">
-
-            <strong>
-                ${missao.titulo}
-            </strong>
-
-            <span>
-                ${missao.descricao}
-            </span>
-
-        </div>
-
-        <span class="objetivo-xp">
-            +${missao.xp} XP
-        </span>
-
-    `;
-
-
-    lista.appendChild(objetivo);
-
-
-    // Ativa animação
-
-    requestAnimationFrame(() => {
-
-        objetivo.classList.add(
-            "mostrar"
-        );
-
-    });
-
-}
-
-
-// ==========================================
-// INICIAR
-// ==========================================
-
-carregarMissoes();
-
-
-// ======================================
-// MAPA REAL
-// ======================================
-
-const MAPA_INICIAL = [-24.7368, -48.1106];
-
-const map = L.map("map", {
-    zoomControl: false,
-    attributionControl: true
-}).setView(MAPA_INICIAL, 15);
-
-// ======================================
-// LOCALIZAR USUÁRIO
-// ======================================
-
-function localizar() {
-
-    map.locate({
-        setView: true,
-        maxZoom: 17,
-        enableHighAccuracy: true
-    });
-
-}
-
-
-// ======================================
-// ERRO DE LOCALIZAÇÃO
-// ======================================
-
-map.on("locationerror", function(e) {
-
-    console.error(
-        "Erro de localização:",
-        e.message
-    );
-
-    alert(
-        "Não foi possível obter sua localização."
-    );
-
-});
-
-
-// ======================================
-// OPENSTREETMAP
-// ======================================
-
-L.tileLayer(
-    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap contributors"
-    }
-).addTo(map);
-
-
-// ======================================
-// ÍCONE DO USUÁRIO
-// ======================================
-
-const userIcon = L.divIcon({
-
-    className: "user-marker",
-
-    html: `
-        <div class="user-marker-inner">
-            <span>●</span>
-        </div>
-    `,
-
-    iconSize: [48, 48],
-    iconAnchor: [24, 24],
-    popupAnchor: [0, -25]
-});
-
-
-// ======================================
-// ÍCONE DOS LUGARES
-// ======================================
-
-function criarIcone(emoji, cor) {
-
-    return L.divIcon({
-
-        className: "custom-marker",
-
-        html: `
-            <div
-                class="custom-marker-inner"
-                style="background:${cor};"
-            >
-                <span>${emoji}</span>
-            </div>
-        `,
-
-        iconSize: [38, 38],
-        iconAnchor: [19, 38],
-        popupAnchor: [0, -38]
-    });
-}
-
-
-// ======================================
-// MARCADOR DO USUÁRIO
-// ======================================
-
-let userMarker = null;
-
-
-// ======================================
-// CAMADA DOS LUGARES
-// ======================================
-
-const lugaresLayer = L.layerGroup().addTo(map);
-
-
-// ======================================
-// CATEGORIAS
-// ======================================
-
-const categorias = [
-
-    {
-        filtro: '["amenity"="cafe"]',
-        emoji: "☕",
-        cor: "#2e90fa",
-        nome: "Café"
-    },
-
-    {
-        filtro: '["amenity"="restaurant"]',
-        emoji: "🍽️",
-        cor: "#ef4444",
-        nome: "Restaurante"
-    },
-
-    {
-        filtro: '["leisure"="park"]',
-        emoji: "🌳",
-        cor: "#22c55e",
-        nome: "Parque"
-    },
-
-    {
-        filtro: '["shop"="supermarket"]',
-        emoji: "🛒",
-        cor: "#8b5cf6",
-        nome: "Mercado"
-    },
-
-    {
-        filtro: '["amenity"="pharmacy"]',
-        emoji: "💊",
-        cor: "#06b6d4",
-        nome: "Farmácia"
-    },
-
-    {
-        filtro: '["amenity"="hospital"]',
-        emoji: "🏥",
-        cor: "#dc2626",
-        nome: "Hospital"
-    }
-];
-
-
-// ======================================
-// DISTÂNCIA
-// ======================================
-
-function calcularDistancia(lat1, lon1, lat2, lon2) {
-
-    const R = 6371000;
-
-    const dLat = (lat2 - lat1) * Math.PI / 180;
-    const dLon = (lon2 - lon1) * Math.PI / 180;
-
-    const a =
-        Math.sin(dLat / 2) ** 2 +
-        Math.cos(lat1 * Math.PI / 180) *
-        Math.cos(lat2 * Math.PI / 180) *
-        Math.sin(dLon / 2) ** 2;
-
-    const c = 2 * Math.atan2(
-        Math.sqrt(a),
-        Math.sqrt(1 - a)
-    );
-
-    return R * c;
-}
-
-
-// ======================================
-// FORMATA DISTÂNCIA
-// ======================================
-
-function formatarDistancia(metros) {
-
-    if (metros < 1000) {
-        return `${Math.round(metros)} m`;
-    }
-
-    return `${(metros / 1000).toFixed(1)} km`;
-}
-
-
-// ======================================
-// BUSCAR LUGARES REAIS
-// ======================================
-
-async function buscarLugaresReais(lat, lng) {
-
-    lugaresLayer.clearLayers();
-
-    const raio = 3000;
-
-    const consultas = categorias.map(categoria => {
-
-        return `
-            nwr
-                (around:${raio},${lat},${lng})
-                ${categoria.filtro};
-
-            out center tags;
-        `;
-
-    }).join("\n");
-
-
-    const query = `
-        [out:json][timeout:25];
-
-        (
-            ${consultas}
-        );
-
-        out center tags;
-    `;
-
-
-        try {
-
-        const resposta = await fetch(
-    "https://overpass.private.coffee/api/interpreter",
-    {
-        method: "POST",
-        headers: {
-            "Content-Type": "text/plain;charset=UTF-8"
-        },
-        body: query
-    }
-);
-
-        if (!resposta.ok) {
-            throw new Error("Erro ao consultar o Overpass API.");
-        }
-
-        const dados = await resposta.json();
-
-        dados.elements.forEach(elemento => {
-
-            const tags = elemento.tags || {};
-
-            // Nodes usam lat/lon.
-            // Ways e relations usam center.
-            const lugarLat =
-                elemento.lat ??
-                elemento.center?.lat;
-
-            const lugarLng =
-                elemento.lon ??
-                elemento.center?.lon;
-
-            if (
-                lugarLat === undefined ||
-                lugarLng === undefined
-            ) {
-                return;
-            }
-
-            // Descobre qual categoria pertence ao lugar
-            const categoria = categorias.find(categoria => {
-
-                const filtro = categoria.filtro;
-
-                if (filtro.includes('amenity="cafe"')) {
-                    return tags.amenity === "cafe";
-                }
-
-                if (filtro.includes('amenity="restaurant"')) {
-                    return tags.amenity === "restaurant";
-                }
-
-                if (filtro.includes('leisure="park"')) {
-                    return tags.leisure === "park";
-                }
-
-                if (filtro.includes('shop="supermarket"')) {
-                    return tags.shop === "supermarket";
-                }
-
-                if (filtro.includes('amenity="pharmacy"')) {
-                    return tags.amenity === "pharmacy";
-                }
-
-                if (filtro.includes('amenity="hospital"')) {
-                    return tags.amenity === "hospital";
-                }
-
-                return false;
-
-            });
-
-            if (!categoria) {
-                return;
-            }
-
-            const nome =
-                tags.name ||
-                categoria.nome;
-
-            const distancia = calcularDistancia(
-                lat,
-                lng,
-                lugarLat,
-                lugarLng
-            );
-
-            const marker = L.marker(
-                [lugarLat, lugarLng],
-                {
-                    icon: criarIcone(
-                        categoria.emoji,
-                        categoria.cor
-                    )
-                }
-            );
-
-            marker.bindPopup(`
-                <div>
-                    <strong>
-                        ${categoria.emoji} ${nome}
-                    </strong>
-
-                    <br>
-
-                    <small>
-                        ${categoria.nome}
-                    </small>
-
-                    <br>
-
-                    <small>
-                        📍 ${formatarDistancia(distancia)}
-                    </small>
-                </div>
-            `);
-
-            marker.addTo(lugaresLayer);
-
-        });
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao buscar lugares:",
-            erro
-        );
-
-        //alert(
-        //    "Não foi possível carregar os lugares reais."
-        //);
-    }
-
-}
-
-
-// ======================================
-// CARREGAR LUGARES INICIAIS
-// ======================================
-
-buscarLugaresReais(
-    MAPA_INICIAL[0],
-    MAPA_INICIAL[1]
-);
-
-map.on("locationfound", function(e) {
-
-    if (!userMarker) {
-
-        userMarker = L.marker(
-            e.latlng,
-            {
-                icon: userIcon
-            }
-        ).addTo(map);
-
-    } else {
-
-        userMarker.setLatLng(e.latlng);
-
-    }
-
-    userMarker
-        .bindPopup(`
-            <strong>📍 Você está aqui</strong>
-            <br>
-            <small>
-                Precisão: ${Math.round(e.accuracy)} metros
-            </small>
-        `);
-
-    // Buscar lugares reais perto do usuário
-    buscarLugaresReais(
-        e.latlng.lat,
-        e.latlng.lng
-    );
-
-});
-
-function zoomIn() {
-    map.zoomIn();
-}
-
-function zoomOut() {
-    map.zoomOut();
-}
