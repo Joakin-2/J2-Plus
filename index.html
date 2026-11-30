@@ -36,6 +36,364 @@
     </div>
 </div>
 
+<!-- Modal Conselho -->
+<div id="modal-conselho" class="modal">
+    <div class="modal-contentrelatorio">
+
+        <div class="container" style="margin-top: 15%;">
+    <div class="menu-relogio-container">
+        <h1 id="titulo-conselho">O Conselho</h1>
+    </div>
+
+    <div id="conteudo-conselho"></div>
+</div>
+
+    </div>
+</div>
+
+<!-- Modal Heloah -->
+<div id="modal-heloah" class="modal">
+    <div class="modal-contentheloah">
+
+        <header class="site-header">
+        <div class="header-decoration decoration-one">♡</div>
+        <div class="header-decoration decoration-two">✧</div>
+
+        <div class="polaroid cover-polaroid">
+            <div class="drawing">
+                <img src="/Script/img/H.png" alt="Pequenos detalhes da Heloah">
+            </div>
+            <div class="caption">pequenos detalhes ♡</div>
+        </div>
+
+        <h1 id="siteName">Heloah</h1>
+
+        <p id="siteIntro">
+            Um cantinho cheio de curiosidades, gostos,
+            sonhos e pequenos detalhes sobre ela.
+        </p>
+
+        <a class="instagram-link"
+           href="https://www.instagram.com/heloahdhp/"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span>♡</span> Conheça o Instagram <span>↗</span>
+        </a>
+
+        <div class="header-bottom">feito de lembranças e pequenos encantos ✧</div>
+    </header>
+
+    <nav>
+        <button class="active" data-page="home">Início ♡</button>
+        <button data-page="about">Sobre ela</button>
+        <button data-page="details">Detalhes</button>
+        <button data-page="memories">Memórias</button>
+        <button data-page="cycle">Ciclo</button>
+        <button data-page="favorites">Favoritos</button>
+        <button data-page="edit">Editar ✎</button>
+    </nav>
+
+    <main>
+        <section class="page active" id="home">
+            <div class="card hero">
+                
+                <p class="heart" id="quote">"Os pequenos detalhes merecem ser lembrados."</p>
+            </div>
+
+            <div class="grid">
+                <div class="note">
+                    <h3>🌷 Sobre ela</h3>
+                    <p>Pequenas coisas que fazem dela quem ela é.</p>
+                    <button data-go="about">Conhecer</button>
+                </div>
+                <div class="note">
+                    <h3>🧸 Detalhes</h3>
+                    <p>Coisas que você não quer esquecer.</p>
+                    <button data-go="details">Ver detalhes</button>
+                </div>
+                <div class="note">
+                    <h3>💌 Memórias</h3>
+                    <p>Momentos que merecem ficar guardados.</p>
+                    <button data-go="memories">Abrir diário</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="about">
+            <div class="card">
+                <h2>Sobre a Heloah 🌷</h2>
+                <p class="small">Preencha aos poucos, conforme for conhecendo mais sobre ela.</p>
+                <div id="profileView" class="grid"></div>
+            </div>
+        </section>
+
+        <section class="page" id="details">
+            <div class="card">
+                <h2>Pequenos detalhes 🎀</h2>
+                <p>Às vezes, são as coisinhas mais simples que tornam alguém especial.</p>
+                <div id="detailList"></div>
+            </div>
+        </section>
+
+        <section class="page" id="memories">
+            <div class="card">
+                <h2>Nosso diário de memórias 💌</h2>
+                <p>Conversas, momentos engraçados, passeios e lembranças importantes.</p>
+                <div id="memoryList"></div>
+            </div>
+        </section>
+ 
+
+<section class="page" id="cycle">
+
+    <!-- DESTAQUE PRINCIPAL -->
+    <div class="card cycle-hero">
+        <span class="cycle-label">♡ CICLO HELOAH ♡</span>
+
+        <div class="cycle-flower">🌸</div>
+
+        <p class="cycle-greeting">Um tempinho para cuidar da Heloah</p>
+
+        <div class="cycle-circle">
+            <span class="cycle-count-label">FALTAM</span>
+            <div id="cycleCountdown">--</div>
+            <span id="cycleCountdownText">dias até a menstruação</span>
+        </div>
+
+        <div class="cycle-next">
+            <span>🩵</span>
+            <div>
+                <small>Próxima menstruação prevista</small>
+                <strong id="cycleNextDate">Registre a última menstruação</strong>
+            </div>
+        </div>
+
+        <p class="cycle-footer">Cuide da Heloah com carinho. O bem-estar dela importa ♡</p>
+    </div>
+
+    <!-- CALENDÁRIO -->
+    <div class="card cycle-calendar-card">
+
+        <div class="cycle-calendar-header">
+            <button type="button" id="prevCycleMonth">‹</button>
+
+            <div>
+                <span class="cycle-section-label">CALENDÁRIO DO CICLO</span>
+                <h2 id="cycleMonthTitle">Outubro de 2026</h2>
+            </div>
+
+            <button type="button" id="nextCycleMonth">›</button>
+        </div>
+
+        <div class="cycle-weekdays">
+            <span>DOM</span>
+            <span>SEG</span>
+            <span>TER</span>
+            <span>QUA</span>
+            <span>QUI</span>
+            <span>SEX</span>
+            <span>SÁB</span>
+        </div>
+
+        <div id="cycleCalendar" class="cycle-calendar"></div>
+
+        <!-- LEGENDA -->
+        <div class="cycle-legend">
+            <span><i class="period-dot"></i> Menstruação</span>
+            <span><i class="fertile-dot"></i> Período fértil</span>
+            <span><i class="ovulation-dot"></i> Ovulação</span>
+            <span><i class="today-dot"></i> Hoje</span>
+        </div>
+    </div>
+
+    <!-- RESUMO DAS FASES -->
+    <div class="card cycle-info-card">
+        <span class="cycle-section-label">SEU CICLO EM RESUMO</span>
+        <h2>Fases do ciclo 🌷</h2>
+
+        <div class="cycle-phase period-phase">
+            <span class="phase-icon">🌸</span>
+            <div>
+                <strong>Menstruação</strong>
+                <small>Período menstrual previsto</small>
+            </div>
+            <span id="periodSummary">Dias 7 a 12</span>
+        </div>
+
+        <div class="cycle-phase fertile-phase">
+            <span class="phase-icon">💜</span>
+            <div>
+                <strong>Período fértil</strong>
+                <small>Janela fértil estimada</small>
+            </div>
+            <span id="fertileSummary">Dias 14 a 20</span>
+        </div>
+
+        <div class="cycle-phase ovulation-phase">
+            <span class="phase-icon">✦</span>
+            <div>
+                <strong>Ovulação estimada</strong>
+                <small>Dia de maior destaque no calendário</small>
+            </div>
+            <span id="ovulationSummary">Dia 18</span>
+        </div>
+    </div>
+
+    <!-- CONFIGURAÇÕES -->
+    <div class="card cycle-settings">
+    <span class="cycle-section-label">PERSONALIZE CALENDÁRIO</span>
+    <h2>Configurar ciclo ✎</h2>
+    <p>Você pode atualizar essas informações sempre que precisar ♡</p>
+
+    <form id="cycleForm">
+
+        <label for="lastPeriodDate">
+            🌸 Primeiro dia da última menstruação
+        </label>
+        <input type="date" id="lastPeriodDate" required>
+
+        <label for="cycleLength">
+            💗 Duração média do ciclo (dias)
+        </label>
+        <input type="number"
+               id="cycleLength"
+               min="15"
+               max="60"
+               value="26"
+               required>
+
+        <label for="periodDuration">
+            🩷 Quantos dias dura a menstruação?
+        </label>
+        <input type="number"
+               id="periodDuration"
+               min="1"
+               max="15"
+               value="6"
+               required>
+
+        <button type="submit" class="primary">
+            Salvar configurações ♡
+        </button>
+
+    </form>
+</div>
+
+    <div class="card cycle-disclaimer">
+        <span>♡</span>
+        <p>
+            As datas são estimativas calculadas com base nas informações
+            registradas. O ciclo pode variar de um mês para outro.
+            O calendário não substitui métodos contraceptivos nem
+            confirma a ovulação.
+        </p>
+    </div>
+
+</section>
+
+
+        <section class="page" id="favorites">
+            <div class="card">
+                <h2>Coisas favoritas 🍓</h2>
+                <p>Uma coleção dos gostos dela, para você lembrar.</p>
+                <div id="favoriteList" class="grid"></div>
+            </div>
+        </section>
+
+        <section class="page" id="edit">
+            <div class="card">
+                <h2>Editar o cantinho ✎</h2>
+                <p class="small">Tudo o que você salvar fica neste navegador.</p>
+                <form id="profileForm">
+                    <label>Nome ou apelido</label>
+                    <input id="name" placeholder="Heloah">
+                    <label>Aniversário</label>
+                    <input id="birthday" placeholder="Dia e mês">
+                    <label>Cor favorita</label>
+                    <input id="color" placeholder="Rosa, lilás...">
+                    <label>Comida favorita</label>
+                    <input id="food" placeholder="O que ela gosta de comer">
+                    <label>Música ou artista favorito</label>
+                    <input id="music" placeholder="Uma música especial">
+                    <label>Passatempos</label>
+                    <input id="hobby" placeholder="O que ela gosta de fazer">
+                    <label>Sonhos dela</label>
+                    <textarea id="dream" placeholder="Coisas que ela quer realizar"></textarea>
+                    <label>Texto da página inicial</label>
+                    <textarea id="introInput"></textarea>
+                    <label>Frase em destaque</label>
+                    <input id="quoteInput">
+                    <button class="primary">Salvar informações ♡</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Guardar um detalhe 🌼</h2>
+                <form id="detailForm">
+                    <label>Título</label>
+                    <input id="detailTitle" required placeholder="Algo que você quer lembrar">
+                    <label>Descrição</label>
+                    <textarea id="detailText" placeholder="Conte mais..."></textarea>
+                    <button class="primary">Guardar detalhe</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Adicionar uma memória 📸</h2>
+                <form id="memoryForm">
+                    <label>Título da memória</label>
+                    <input id="memoryTitle" required placeholder="Ex.: Uma conversa">
+                    <label>Data</label>
+                    <input id="memoryDate" type="date">
+                    <label>O que aconteceu?</label>
+                    <textarea id="memoryText" required placeholder="Escreva para não esquecer..."></textarea>
+                    <button class="primary">Salvar memória ♡</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Adicionar favorito 🍓</h2>
+                <form id="favoriteForm">
+                    <label>Categoria</label>
+                    <select id="favCategory">
+                        <option>Comida</option>
+                        <option>Bebida</option>
+                        <option>Música</option>
+                        <option>Filme ou série</option>
+                        <option>Cor</option>
+                        <option>Passatempo</option>
+                        <option>Outro</option>
+                    </select>
+                    <label>Qual é o favorito?</label>
+                    <input id="favValue" required placeholder="Escreva aqui...">
+                    <button class="primary">Adicionar favorito</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Backup dos dados 💾</h2>
+
+                <button type="button" id="export" class="primary">
+                    Exportar backup
+                </button>
+
+                <button type="button" id="import">
+                    Importar backup
+                </button>
+
+                <input type="file"
+                       id="file"
+                       accept=".json,application/json"
+                       hidden>
+            </div>
+        </section>
+    </main>
+
+    <footer>feito com carinho, um detalhe de cada vez <span class="heart">♡</span></footer>
+
+    </div>
+</div>
+
     <div class="container" id="container">
         <header class="top-footer">
 
@@ -149,7 +507,7 @@
     </section>
     </div>
 
-    <section id="calendar" class="calendar-premium" style="height: 630px;">
+    <section id="calendar" class="calendar-premium">
 
         <!-- CABEÇALHO -->
         <div class="calendar-top">
@@ -263,7 +621,7 @@
         
 <div class="perfil-identificacao">
 
-    <a href="Modo/heloah.html" class="perfil-foto-link">
+    <a class="perfil-foto-link" href="#heloah">
         <img
             id="foto-perfil"
             class="foto-perfil"
