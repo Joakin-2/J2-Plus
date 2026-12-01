@@ -3602,6 +3602,7 @@ p {
 
 .formulario-duas-colunas select {
     width: 100%;
+    background: #0d0914;
     box-sizing: border-box;
     margin-bottom: 10px;
 }
