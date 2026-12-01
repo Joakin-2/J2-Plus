@@ -1148,7 +1148,7 @@ const modals = {
 
 const titulos = {
   back: "Back",
-  relatorio: "Conselho",
+  conselho: "Conselho",
   heloah: "Heloah"
 };
 
