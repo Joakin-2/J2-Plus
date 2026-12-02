@@ -720,17 +720,35 @@ const valorKwh = 0.90; // R$/kWh
 const precoFilamentoKg = 120; // R$ por kg
 const precoPorGrama = precoFilamentoKg / 1000; // R$/g
 
-// 👉 TAXAS SHOPEE
-const taxaShopeePercentual = 0.18; // 18%
-const taxaShopeeFixa = 2; // R$ fixo por produto
-
 function calcularTaxa(tipo, preco) {
     if (tipo === 1) {
         // Shopee
-        return (preco * taxaShopeePercentual) + taxaShopeeFixa;
+        let percentual = 0;
+        let taxaFixa = 0;
+
+        if (preco <= 8.99) {
+            percentual = 0.20;
+            taxaFixa = preco * 0.50;
+        } else if (preco <= 79.99) {
+            percentual = 0.20;
+            taxaFixa = 4.50;
+        } else if (preco <= 99.99) {
+            percentual = 0.14;
+            taxaFixa = 16;
+        } else if (preco <= 199.99) {
+            percentual = 0.14;
+            taxaFixa = 20;
+        } else {
+            percentual = 0.14;
+            taxaFixa = 26;
+        }
+
+        return (preco * percentual) + taxaFixa;
+
     } else if (tipo === 2) {
-        // Frete (exemplo fixo ou ajuste depois)
-        return 12; 
+        // Frete
+        return 16;
+
     } else {
         // Sem taxa
         return 0;
