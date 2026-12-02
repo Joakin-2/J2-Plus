@@ -42,7 +42,7 @@ const foto = document.getElementById("foto-perfil");
 const perfilSelector = document.getElementById("perfil-selector");
 const alturaPerfil = document.getElementById("altura-perfil");
 const pesoPerfil = document.getElementById("peso-perfil");
-const apiKey2 = 'bd2aa057407fb66d24136dab032d5bb8'; // Sua chave de API
+const apiKey2 = 'bd2aa057407fb66d136dab032d5bb8'; // Sua chave de API
 const city = 'Jacupiranga'; // A cidade para a qual você deseja buscar a previsão do tempo
 const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey2}`;
 nextBtn0.addEventListener("click", () => { proximo0(); resetIntervalo(); });
@@ -293,7 +293,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 async function fetchTemperature() {
-    const apiKey = 'bd2aa057407fb66d24136dab032d5bb8';
+    const apiKey = 'bd2aa057407fb66d136dab032d5bb8';
     const city = 'Jacupiranga';
     try {
         const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`);
@@ -336,7 +336,7 @@ function toggleWeatherEffects() {
 }
 
 async function fetchWeatherForecast() {
-  const apiKey = 'bd2aa057407fb66d24136dab032d5bb8';
+  const apiKey = 'bd2aa057407fb66d136dab032d5bb8';
   const city = 'Jacupiranga';
   
   // Dicionário de traduções
@@ -773,7 +773,7 @@ const birthdays = [
     { name: "Vitória", month: 6, day: 4 },
     { name: "Adeir", month: 9, day: 7 },
     { name: "Paula", month: 10, day: 24 },
-    { name: "Namoro", month: 10, day: 24 },
+    { name: "Namoro", month: 10, day: 24 }, // 24 de Outubro de 2026
     { name: "J2+", month: 9, day: 2 },
     { name: "J2: Nova", month: 5, day: 12 },
     { name: "Rhafael", month: 5, day: 31 },
