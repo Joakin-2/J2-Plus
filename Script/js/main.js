@@ -42,9 +42,9 @@ const foto = document.getElementById("foto-perfil");
 const perfilSelector = document.getElementById("perfil-selector");
 const alturaPerfil = document.getElementById("altura-perfil");
 const pesoPerfil = document.getElementById("peso-perfil");
-const apiKey2 = 'bd2aa057407fb66d136dab032d5bb8'; // Sua chave de API
+const apiKey = 'bd2aa057407fb66d24136dab032d5bb8'; // Sua chave de API
 const city = 'Jacupiranga'; // A cidade para a qual você deseja buscar a previsão do tempo
-const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey2}`;
+const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`;
 nextBtn0.addEventListener("click", () => { proximo0(); resetIntervalo(); });
 prevBtn0.addEventListener("click", () => { anterior0(); resetIntervalo(); });
 const KEY = "cantinho_heloah_v1";
@@ -168,7 +168,7 @@ function exibirSaudacao() {
             </span>
         `;
 
-        falar("Feliz Natal! Que sua noite seja mágica e cheia de alegria!");
+        //falar("Feliz Natal! Que sua noite seja mágica e cheia de alegria!");
         createSnowflakes();
         return;
     }
@@ -188,7 +188,7 @@ function exibirSaudacao() {
         const botao = document.getElementById('botao31Dezembro');
         if (botao) botao.style.display = 'block';
 
-        falar("Prepare-se para a virada do ano! Que venha um novo ciclo cheio de oportunidades!");
+        //falar("Prepare-se para a virada do ano! Que venha um novo ciclo cheio de oportunidades!");
         return;
     }
 
@@ -205,7 +205,7 @@ function exibirSaudacao() {
         });
 
         createConfetti();
-        falar("Feliz Ano Novo! Que este novo ano seja repleto de alegrias e realizações!");
+        //falar("Feliz Ano Novo! Que este novo ano seja repleto de alegrias e realizações!");
         return;
     }
 
@@ -293,8 +293,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 async function fetchTemperature() {
-    const apiKey = 'bd2aa057407fb66d136dab032d5bb8';
-    const city = 'Jacupiranga';
     try {
         const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`);
         if (!response.ok) {
@@ -336,9 +334,7 @@ function toggleWeatherEffects() {
 }
 
 async function fetchWeatherForecast() {
-  const apiKey = 'bd2aa057407fb66d136dab032d5bb8';
-  const city = 'Jacupiranga';
-  
+
   // Dicionário de traduções
   const translations = {
       'clear sky': 'céu limpo',
