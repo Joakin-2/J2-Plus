@@ -5,6 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>J2 Music</title>
+    <!-- Leaflet CSS -->
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<!-- Leaflet JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
@@ -118,7 +125,7 @@ body.modal-aberto {
     text-align: center;
 }
 
-#startButton {
+#startButton, #show-map {
     font-size: 1.5em;
     margin-left: 28%;
     margin-top: 20px;
@@ -792,104 +799,20 @@ html {
         </div>
         <ul id="musicList"></ul>
     </div> 
-    
-    
-    <!-- Modal Mapa -->
-    <div id="modal" class="modal">
-    <div class="modal-content" style="margin: auto; width: 100%; height: inherit; max-width:100%; overflow-y:auto;">
-        <div id="map"></div>
-
-    <div id="offline-message" style="display: none; text-align: center;">
-        <p>Você está offline!</p>
-        <p>O mapa e o rastreamento podem não funcionar corretamente.</p>
-    </div>
-
-    <div id="run-content">
-        <div id="timer0">00:00:00</div>
-        <div style="display: flex;justify-content: center;align-items: center;">
-            <div class="container0" id="playlistContainer3" style="display: flex; flex-wrap: wrap; justify-content: center; width: 40px;"></div>
-            <button id="toggle-timer0">Começar</button>
-            <button id="view-run" style="width: auto;margin: 0;"><i class="fa-solid fa-eye"></i></button>
-        </div>
-        <div id="run-results"></div>
-    </div>
-
-    <div class="music-player" id="musicPlayer">
-        <div class="music-player-content">
-            <div id="musicHeader" style="display: flex; align-items: center; margin-bottom: 20px;">
-                <button class="back-button" onclick="hideMusicPlayer()" style="position: static; margin-left: 30px; cursor: pointer; background: #0d0d0d; border: none; color: white; padding: 10px; border-radius: 5px;">
-                    <i class="fas fa-arrow-left"></i> <!-- Ícone de voltar -->
-                </button>
-                <!-- Dentro de #musicHeader, ao lado do botão de voltar -->
-                <button class="outros-button" onclick="showMusicSelection()" style="cursor: pointer; margin-left: 10px; background: #0d0d0d; border: none; color: white; padding: 10px; border-radius: 5px;">
-                    <i class="fas fa-list"></i> <!-- Ícone de lista -->
-                </button>
-                <h2 id="currentPlaylistTitle" style="text-align: center; visibility: hidden;">Nome da Playlist</h2>
-                <button id="shareButton" style="background: rgb(13, 13, 13); border: none; width: 40px; cursor: pointer; padding: 10px; display: inline-block;">🔗</button>
-                <!-- Botão para mudar a imagem da playlist - inicialmente escondido -->
-                <button id="changeImageButton" class="outros-button" onclick="changeImage()" style="background: rgb(13, 13, 13); margin-left: 45px; border: none; width: 40px; cursor: pointer; padding: 10px;">
-                    <i class="fas fa-image"></i> <!-- Ícone de imagem -->
-                </button>
-            </div>
-            <img src="" id="playlistImage" alt="Playlist Image" style="cursor: pointer;">
-            <h2 id="musicTitle" style="visibility: hidden; color: transparent;"></h2>
-            <h3 id="songName" style="font-size: 20px; margin-top: -5px;"></h3>
-            <div class="progress-container" style="margin: auto; width: 80%;">
-                <div class="progress-bar" id="progress-bar"></div>
-                <div class="progress-dot" id="progress-dot"></div>
-            </div>
-            <div class="time" style="display: flex; justify-content: space-between; padding: 10px; width: 80%; margin: auto;">
-                <span id="current-time">00:00</span>
-                <span id="duration">00:00</span>
-            </div>
-            <br>
-            <div class="controls" style="display: inline-flex; align-items: center; justify-content: center; width: 82%;">
-                <!-- Botão de Loop -->
-                <button class="outros-button" onclick="toggleLoop()" style="background: #1a1a1a; border: none; width: 40px; cursor: pointer; padding: 10px;">
-                    <i class="fas fa-redo"></i> <!-- Loop Icon -->
-                </button>
-                <button class="outros-button" onclick="previousTrack()" style="background: #1a1a1a; border: none; cursor: pointer; padding: 10px;">
-                    <i class="fas fa-backward"></i> <!-- Ícone de voltar -->
-                </button>
-                <button class="outros-button" id="playPauseButton" onclick="togglePlayPause()" style="background: #1a1a1a; border: none; color: white; padding: 10px;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-pause-fill" viewBox="0 0 16 16">
-                        <path d="M5.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-1 0v-9A.5.5 0 0 1 5.5 3zM10.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-1 0v-9a.5.5 0 0 1 .5-.5z"></path>
-                    </svg>
-                </button>
-                <button class="outros-button" onclick="nextTrack()" style="background: #1a1a1a; border: none; cursor: pointer; padding: 10px;">
-                    <i class="fas fa-forward"></i> <!-- Ícone de avançar -->
-                </button>
-                <!-- Botão de Coração (Favoritar) -->
-                <button id="playerFavoriteButton" class="outros-button" style="background: #1a1a1a; border: none; width: 40px; cursor: pointer; padding: 10px;">
-                    <i class="fas fa-heart"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <audio id="audioPlayer" controls style="visibility: hidden;"></audio>
-
-    <div id="musicSelection">
-        <div id="musicTitleContainer" style="display: flex; align-items: center;">
-            <i class="fas fa-arrow-left back-button" onclick="hideMusicSelection()"></i>
-            <button id="randomButton" class="controls" onclick="playRandomMusic()" style="left: 80%; cursor: pointer; position: absolute;">🎲</button>
-            <button id="showFavoritesBtn" style="position: absolute; left: 70%; cursor: pointer; background: #1d1d1d; color: white; font-weight: bold; border: none; border-radius: 8px; padding: 8px 10px; cursor: pointer; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); transition: all 0.2s ease-in-out; font-size: 1em;"><i class="fas fa-heart"></i></button>
-            <h2 id="playlistTitle"></h2> <!-- Título da seleção de músicas -->
-        </div>
-        <ul id="musicList"></ul>
-    </div>
-</div>
-</div>
-
 
 <!-- Modal Cardio -->
     <div id="modalCardio" class="modal">
+
     <div class="modal-content" style="margin: auto; width: 100%; height: inherit; max-width:100%; overflow-y:auto;">
-        <div>
+        <div id="main-content">
     <div id="timer">00:00:00</div>
     <div id="calories">Calorias queimadas: 0</div>
+
     <button id="startButton" onclick="toggleTimer()">Iniciar</button>
-    </div>
+
+    <button id="show-map" onclick="showMap()" style="margin-top: 0;">Mapa</button>
+    
+</div>
 
     <header>
         <h1 id="titulo" style="display: flex; align-items: center; cursor: pointer;">
@@ -3236,50 +3159,6 @@ function criarSugestoes2(qtd = 3) {
 }
 
 
-document.addEventListener("DOMContentLoaded", () => {
-
-    criarSugestoes2(3);
-
-});
-
-
-
-
-
-        const playlistButtons3 = [
-    { name: "Gym", className: "gym", label: "🎵" },
-];
-
-const container0 = document.getElementById("playlistContainer3");
-
-playlistButtons3.forEach(pl => {
-    const a = document.createElement("a");
-
-    // Não coloque href="#"
-    a.href = "javascript:void(0);";
-
-    a.className = `video ${pl.className}`;
-    a.innerHTML = `<h2>${pl.label}</h2>`;
-
-    if (pl.isUpload) {
-        a.onclick = (event) => {
-            event.preventDefault();
-            uploadMusic();
-        };
-    } else {
-        a.onclick = (event) => {
-            event.preventDefault();
-            showPlaylist(pl.name);
-        };
-
-        a.onmousedown = () => startLock(a, pl.name);
-        a.onmouseup = () => stopLock(a);
-        a.onmouseleave = () => stopLock(a);
-    }
-
-    container0.appendChild(a);
-});
-
 document.addEventListener("DOMContentLoaded", function () {
 
     const modal = document.getElementById("modal");
@@ -3287,50 +3166,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Tipo da página atual
     window.tipoPagina = "";
-
-
-    // =========================
-    // MODAL CORRER
-    // =========================
-
-    function abrirModal() {
-        if (!modal) return;
-
-        window.tipoPagina = "Correr";
-
-        modal.style.display = "block";
-        document.body.classList.add("modal-aberto");
-
-        if (typeof inicializarMapa === "function") {
-            inicializarMapa();
-        }
-    }
-
-    window.fecharModal = function (alterarUrl = true) {
-        if (!modal) return;
-
-        modal.style.display = "none";
-        document.body.classList.remove("modal-aberto");
-
-        if (alterarUrl && window.location.hash === "#correr") {
-            history.pushState(
-                "",
-                document.title,
-                window.location.pathname + window.location.search
-            );
-        }
-
-        window.tipoPagina = "";
-    };
-
-    window.abrirModal = function () {
-        if (window.location.hash !== "#correr") {
-            window.location.hash = "correr";
-        } else {
-            abrirModal();
-        }
-    };
-
 
     // =========================
     // MODAL CARDIO
@@ -3381,25 +3216,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function controlarModaisPelaUrl() {
 
-        if (window.location.hash === "#correr") {
-
-            window.tipoPagina = "Correr";
-
-            abrirModal();
-            fecharModalCardio(false);
-
-        } else if (window.location.hash === "#cardio") {
+        if  (window.location.hash === "#cardio") {
 
             window.tipoPagina = "Cardio";
 
             abrirModalCardio();
-            fecharModal(false);
 
         } else {
 
             window.tipoPagina = "";
 
-            fecharModal(false);
             fecharModalCardio(false);
         }
     }
@@ -3488,184 +3314,299 @@ function toggleTimer() {
         // Iniciar o temporizador apenas se não estiver ativo
         timerId = setInterval(updateTimer, 1000);
         isTimerRunning = true;
-        document.getElementById("startButton").textContent = "Pausar";
+        document.getElementById("startButton").textContent = "Pause";
     }
 }
 
 
 
 
-var map;
-        var userLat, userLng;
-        var timerInterval;
-        var startTime;
-        var isRunning = false;
-        var lastPosition;
-        var totalDistance = 0;
-        var elapsedTime = 0;
 
-        var userMarker;
-        var routeLine;
-        var watchId;
+var map = null;
+var userLat, userLng;
+var timerInterval = null;
+var startTime;
+var isRunning = false;
+var lastPosition;
+var totalDistance = 0;
+var elapsedTime = 0;
 
-        document.getElementById('view-run').addEventListener('click', function () {
-            var distanceKm = (totalDistance / 1000).toFixed(2);
+var userMarker;
+var routeLine;
+var watchId = null;
 
-            var hours = Math.floor(elapsedTime / (1000 * 60 * 60));
-            var minutes = Math.floor((elapsedTime % (1000 * 60 * 60)) / (1000 * 60));
-            var seconds = Math.floor((elapsedTime % (1000 * 60)) / 1000);
+console.log("Leaflet carregado:", typeof L !== "undefined");
 
-            document.getElementById('run-results').innerHTML = `
-            <p><strong>Status atual</strong></p>
+// Abre a interface do mapa
+function showMap() {
+
+    document.getElementById("main-content").innerHTML = `
+        <div id="map" style="height: 400px; width: 100%;"></div>
+
+        <div id="offline-message" style="display: none; text-align: center;">
+            <p>Você está offline!</p>
+            <p>O mapa e o rastreamento podem não funcionar corretamente.</p>
+        </div>
+
+        <div id="run-content">
+
+            <div id="timer0">00:00:00</div>
+
+            <div style="display: flex; justify-content: center; align-items: center;">
+
+                <div class="container0" id="playlistContainer3"
+                     style="display: flex; flex-wrap: wrap; justify-content: center; width: 40px;">
+                </div>
+
+                <button id="toggle-timer0">Começar</button>
+
+                <button id="view-run" style="width: auto; margin: 0;">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+
+            </div>
+
+            <div id="run-results"></div>
+
+        </div>
+    `;
+
+    updateOfflineUI();
+
+    // Inicializa o mapa somente depois de criar o elemento
+    if (navigator.onLine && navigator.geolocation) {
+
+        if (map) {
+            map.remove();
+            map = null;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                initializeMap(position);
+            },
+            function() {
+                console.log("Não foi possível obter a localização.");
+            }
+        );
+    }
+}
+
+
+// Inicializa o mapa
+function initializeMap(position) {
+
+    if (!document.getElementById('map')) return;
+
+    userLat = position.coords.latitude;
+    userLng = position.coords.longitude;
+
+    lastPosition = L.latLng(userLat, userLng);
+
+    map = L.map('map').setView([userLat, userLng], 16);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    userMarker = L.marker([userLat, userLng]).addTo(map);
+
+    routeLine = L.polyline([lastPosition], {
+        color: 'red'
+    }).addTo(map);
+
+    setTimeout(function() {
+        map.invalidateSize();
+    }, 200);
+}
+
+
+// Atualiza localização e trajeto
+function updateMap(position) {
+
+    if (!map || !isRunning) return;
+
+    var newLat = position.coords.latitude;
+    var newLng = position.coords.longitude;
+
+    var newPosition = L.latLng(newLat, newLng);
+
+    if (lastPosition) {
+
+        var distance = lastPosition.distanceTo(newPosition);
+
+        if (distance > 2) {
+            totalDistance += distance;
+            routeLine.addLatLng(newPosition);
+        }
+    }
+
+    userMarker.setLatLng(newPosition);
+
+    map.panTo(newPosition);
+
+    lastPosition = newPosition;
+}
+
+
+// Atualização offline
+function updateOfflineUI() {
+
+    var offlineMessage = document.getElementById('offline-message');
+    var mapElement = document.getElementById('map');
+
+    if (!offlineMessage || !mapElement) return;
+
+    if (!navigator.onLine) {
+
+        offlineMessage.style.display = 'block';
+        mapElement.style.display = 'none';
+
+    } else {
+
+        offlineMessage.style.display = 'none';
+        mapElement.style.display = 'block';
+
+        if (map) {
+            setTimeout(function() {
+                map.invalidateSize();
+            }, 200);
+        }
+    }
+}
+
+
+// Começar cronômetro
+function startTimer0() {
+
+    if (isRunning) return;
+
+    startTime = Date.now() - elapsedTime;
+
+    timerInterval = setInterval(updateTimer0, 1000);
+
+    isRunning = true;
+
+    // Limpa o trajeto anterior
+    totalDistance = 0;
+
+    if (routeLine && lastPosition) {
+        routeLine.setLatLngs([lastPosition]);
+    }
+
+    if (navigator.geolocation) {
+
+        watchId = navigator.geolocation.watchPosition(
+            updateMap,
+            function(error) {
+                console.log("Erro no GPS:", error.message);
+            },
+            {
+                enableHighAccuracy: true,
+                maximumAge: 1000,
+                timeout: 10000
+            }
+        );
+    }
+
+    if (navigator.vibrate) {
+        navigator.vibrate(200);
+    }
+}
+
+
+// Parar cronômetro
+function stopTimer0() {
+
+    clearInterval(timerInterval);
+
+    isRunning = false;
+
+    if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+    }
+
+    showRunResults();
+}
+
+
+// Atualizar cronômetro
+function updateTimer0() {
+
+    elapsedTime = Date.now() - startTime;
+
+    var hours = Math.floor(elapsedTime / 3600000);
+    var minutes = Math.floor((elapsedTime % 3600000) / 60000);
+    var seconds = Math.floor((elapsedTime % 60000) / 1000);
+
+    var timer = document.getElementById('timer0');
+
+    if (timer) {
+        timer.textContent =
+            `${String(hours).padStart(2, '0')}:` +
+            `${String(minutes).padStart(2, '0')}:` +
+            `${String(seconds).padStart(2, '0')}`;
+    }
+}
+
+
+// Mostrar resultados
+function showRunResults() {
+
+    var hours = Math.floor(elapsedTime / 3600000);
+    var minutes = Math.floor((elapsedTime % 3600000) / 60000);
+    var seconds = Math.floor((elapsedTime % 60000) / 1000);
+
+    var distanceKm = (totalDistance / 1000).toFixed(2);
+    var calories = (distanceKm * 100).toFixed(2);
+
+    var results = document.getElementById('run-results');
+
+    if (results) {
+        results.innerHTML = `
+            <p><strong>Corrida Concluída!</strong></p>
             <p>Distância: ${distanceKm} km</p>
-            <p>Tempo: ${hours}h ${minutes}m ${seconds}s</p>
+            <p>Calorias: ${calories} kcal</p>
+            <p>Duração: ${hours}h ${minutes}m ${seconds}s</p>
         `;
-        });
+    }
+}
 
-        function initializeMap(position) {
-            userLat = position.coords.latitude;
-            userLng = position.coords.longitude;
 
-            lastPosition = L.latLng(userLat, userLng);
+// Eventos dos botões criados dinamicamente
+document.addEventListener('click', function(event) {
 
-            map = L.map('map').setView([userLat, userLng], 16);
+    var timerButton = event.target.closest('#toggle-timer0');
 
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap'
-            }).addTo(map);
+    if (timerButton) {
 
-            userMarker = L.marker([userLat, userLng]).addTo(map);
+        if (isRunning) {
 
-            // Linha do trajeto
-            routeLine = L.polyline([lastPosition], {
-                color: 'red'
-            }).addTo(map);
-        }
+            stopTimer0();
+            timerButton.textContent = 'Começar';
 
-        function updateMap(position) {
-            if (!map || !isRunning) return;
-
-            var newLat = position.coords.latitude;
-            var newLng = position.coords.longitude;
-            var newPosition = L.latLng(newLat, newLng);
-
-            // Distância
-            if (lastPosition) {
-                var distance = lastPosition.distanceTo(newPosition);
-
-                if (distance > 2) { // evita ruído do GPS
-                    totalDistance += distance;
-                    routeLine.addLatLng(newPosition);
-                }
-            }
-
-            // Atualiza marcador
-            userMarker.setLatLng(newPosition);
-
-            // Centraliza mapa
-            map.panTo(newPosition);
-
-            lastPosition = newPosition;
-        }
-
-        function updateOfflineUI() {
-            if (!navigator.onLine) {
-                document.getElementById('offline-message').style.display = 'block';
-                document.getElementById('map').style.display = 'none';
-            } else {
-                document.getElementById('offline-message').style.display = 'none';
-                document.getElementById('map').style.display = 'block';
-            }
-        }
-
-        function startTimer0() {
-            startTime = new Date();
-            elapsedTime = 0;
-            totalDistance = 0;
-
-            timerInterval = setInterval(updateTimer0, 1000);
-            isRunning = true;
-
-            if (navigator.geolocation && navigator.onLine) {
-                watchId = navigator.geolocation.watchPosition(updateMap);
-            }
-
-            if (navigator.vibrate) {
-                navigator.vibrate(200);
-            }
-        }
-
-        function stopTimer0() {
-            clearInterval(timerInterval);
-            isRunning = false;
-
-            if (watchId) {
-                navigator.geolocation.clearWatch(watchId);
-            }
-
-            var hours = Math.floor(elapsedTime / (1000 * 60 * 60));
-            var minutes = Math.floor((elapsedTime % (1000 * 60 * 60)) / (1000 * 60));
-            var seconds = Math.floor((elapsedTime % (1000 * 60)) / 1000);
-
-            var distanceKm = (totalDistance / 1000).toFixed(2);
-            var calories = (distanceKm * 100).toFixed(2);
-
-            document.getElementById('run-results').innerHTML = `
-                    <p><strong>Corrida Concluída!</strong></p>
-                    <p>Distância: ${distanceKm} km</p>
-                    <p>Calorias: ${calories} kcal</p>
-                    <p>Duração: ${hours}h ${minutes}m ${seconds}s</p>
-                `;
-        }
-
-        function updateTimer0() {
-            elapsedTime = new Date() - startTime;
-
-            var hours = Math.floor(elapsedTime / (1000 * 60 * 60));
-            var minutes = Math.floor((elapsedTime % (1000 * 60 * 60)) / (1000 * 60));
-            var seconds = Math.floor((elapsedTime % (1000 * 60)) / 1000);
-
-            document.getElementById('timer0').textContent =
-                `${String(hours).padStart(2, '0')}:` +
-                `${String(minutes).padStart(2, '0')}:` +
-                `${String(seconds).padStart(2, '0')}`;
-        }
-
-        document.getElementById('toggle-timer0').addEventListener('click', function () {
-            if (isRunning) {
-                stopTimer0();
-                this.textContent = 'Começar';
-            } else {
-                startTimer0();
-                this.textContent = 'Parar';
-            }
-        });
-
-        if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(function (position) {
-                if (navigator.onLine) {
-                    initializeMap(position);
-                } else {
-                    updateOfflineUI();
-                }
-            }, function () {
-                alert("Não foi possível obter sua localização.");
-            });
         } else {
-            alert("Geolocalização não é suportada.");
+
+            startTimer0();
+            timerButton.textContent = 'Parar';
+
         }
+    }
 
-        setInterval(() => {
-            if (isRunning) {
-                document.getElementById('run-results').innerHTML = `
-                <p>Distância: ${(totalDistance / 1000).toFixed(2)} km</p>
-            `;
-            }
-        }, 3000);
+    var viewButton = event.target.closest('#view-run');
 
-        window.addEventListener('load', updateOfflineUI);
-        window.addEventListener('offline', updateOfflineUI);
-        window.addEventListener('online', updateOfflineUI);
+    if (viewButton) {
+        showRunResults();
+    }
+
+});
+
+
+// Eventos de conexão
+window.addEventListener('load', updateOfflineUI);
+window.addEventListener('offline', updateOfflineUI);
+window.addEventListener('online', updateOfflineUI);
 
 
 
